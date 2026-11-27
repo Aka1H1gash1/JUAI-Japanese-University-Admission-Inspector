@@ -44,6 +44,16 @@ const coreRoutes: RouteRecordRaw[] = [
     meta: { title: 'JUAI 择校笔记', ignoreAccess: true, hideInMenu: true },
   },
   {
+    name: 'JapanGradModernPrototype',
+    path: '/japan-grad/design/modern-shell',
+    component: () => import('#/views/japan-grad/modern-shell-prototype.vue'),
+    meta: {
+      title: 'JUAI 现代界面原型 (A/B)',
+      ignoreAccess: true,
+      hideInMenu: true,
+    },
+  },
+  {
     path: '/japan-grad',
     component: () => import('#/views/japan-grad/layout.vue'),
     meta: { title: '大学选择与对比' },

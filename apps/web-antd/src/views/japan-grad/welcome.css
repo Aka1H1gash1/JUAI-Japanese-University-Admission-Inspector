@@ -9,15 +9,15 @@
 }
 
 .welcome-page {
-  --welcome-bg: #f1f7fb;
-  --welcome-ink: #526790;
-  --welcome-muted: #465d7b;
-  --welcome-accent: #526790;
-  --welcome-accent-hover: #405579;
+  --welcome-bg: #f8fafc;
+  --welcome-ink: #09090b;
+  --welcome-muted: #52525b;
+  --welcome-accent: #1d4ed8;
+  --welcome-accent-hover: #1e40af;
   --welcome-on-accent: #fff;
-  --welcome-seal: #526790;
-  --welcome-line: #dce5ee;
-  --welcome-image-base: #eaf2f6;
+  --welcome-seal: #2563eb;
+  --welcome-line: #e4e4e7;
+  --welcome-image-base: #f1f5f9;
   --scene-x: 0px;
   --scene-y: 0px;
 

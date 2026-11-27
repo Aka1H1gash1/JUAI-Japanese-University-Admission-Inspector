@@ -48,6 +48,31 @@ const labs = computed(() =>
       context="阶段 4 / 正式实体页面"
       description="个人档案、招生信息与研究室三种信息结构，使用当前工作区真实资料。"
     />
+    <ContentSection
+      title="现代界面升级原型（A 极简锐利 / B 温润学术 + 可折叠侧边栏）"
+      subtitle="独立壳层只读预览，支持实时切换 A/B 风格、深浅色与收起侧栏"
+    >
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <RouterLink
+          class="preview-profile-link"
+          :to="{
+            path: '/japan-grad/design/modern-shell',
+            query: { variant: 'a' },
+          }"
+        >
+          查看方案 A · 极简锐利现代风 (Linear / Vercel) <span>→</span>
+        </RouterLink>
+        <RouterLink
+          class="preview-profile-link"
+          :to="{
+            path: '/japan-grad/design/modern-shell',
+            query: { variant: 'b' },
+          }"
+        >
+          查看方案 B · 温润学术现代风 (Notion / Craft) <span>→</span>
+        </RouterLink>
+      </div>
+    </ContentSection>
     <ContentSection title="个人档案" subtitle="身份优先，阅读与编辑分离">
       <RouterLink class="preview-profile-link" to="/japan-grad/settings">
         查看个人档案 <span>→</span>

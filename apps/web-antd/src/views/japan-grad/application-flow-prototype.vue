@@ -36,6 +36,7 @@ import { jsonOptions, localApi } from './local-api';
 import { vAccessibleSelect } from './select-accessibility';
 
 import './application-flow-prototype.css';
+import './optical-views.css';
 
 const props = withDefaults(defineProps<{ formal?: boolean }>(), {
   formal: false,
@@ -1089,33 +1090,57 @@ function stageValue(key: string) {
       {{ props.formal ? '正在读取申请目标…' : '正在读取资料…' }}
     </p>
     <template v-if="target">
-      <header class="flow-heading">
-        <div>
-          <p class="flow-eyebrow">
-            {{
-              screen === 'overview'
-                ? '修考之路 · 进度摘要'
-                : `${target.university.name} / ${target.major.name}`
-            }}
-          </p>
-          <h1>{{ screen === 'overview' ? '申请总览' : target.lab.name }}</h1>
-          <p v-if="screen === 'workspace'" class="flow-heading-context">
-            {{ person?.name || '教师未确认' }} <span>·</span> {{ stageLabel }}
-            <span>·</span>
-            {{
-              summary.total
-                ? `材料 ${summary.complete} / ${summary.total} 项完成`
-                : '材料清单待建立'
-            }}
-          </p>
-          <p v-else class="flow-heading-context">
-            同一份阶段、材料与日程，只保留此刻需要关注的信息。
-          </p>
+      <div class="op-ws-hero">
+        <header class="flow-heading" style="margin-bottom: 0">
+          <div>
+            <p class="flow-eyebrow">
+              {{
+                screen === 'overview'
+                  ? '修考之路 · 进度摘要'
+                  : `${target.university.name} / ${target.major.name}`
+              }}
+            </p>
+            <h1>{{ screen === 'overview' ? '申请总览' : target.lab.name }}</h1>
+            <p v-if="screen === 'workspace'" class="flow-heading-context">
+              {{ person?.name || '教师未确认' }} <span>·</span> {{ stageLabel }}
+              <span>·</span>
+              {{
+                summary.total
+                  ? `材料 ${summary.complete} / ${summary.total} 项完成`
+                  : '材料清单待建立'
+              }}
+            </p>
+            <p v-else class="flow-heading-context">
+              同一份阶段、材料与日程，只保留此刻需要关注的信息。
+            </p>
+            <div style="margin-top: 12px">
+              <RouterLink :to="labPath(target)" class="flow-text-action">
+                研究室资料 <ExplorerIcon name="link" />
+              </RouterLink>
+            </div>
+          </div>
+        </header>
+        <div
+          v-if="screen === 'workspace'"
+          class="op-ws-visual"
+          aria-hidden="true"
+        >
+          <img
+            v-if="tab === 'mail'"
+            class="op-ws-mail-art"
+            src="/images/modern/mail-optical.jpg"
+            alt=""
+            loading="lazy"
+          />
+          <img
+            v-else
+            class="op-ws-prism"
+            src="/images/modern/research-prism.jpg"
+            alt=""
+            loading="lazy"
+          />
         </div>
-        <RouterLink :to="labPath(target)" class="flow-text-action">
-          研究室资料 <ExplorerIcon name="link" />
-        </RouterLink>
-      </header>
+      </div>
       <p v-if="feedback" class="flow-feedback" role="status">
         {{ feedback
         }}<button aria-label="关闭提示" @click="feedback = ''">×</button>

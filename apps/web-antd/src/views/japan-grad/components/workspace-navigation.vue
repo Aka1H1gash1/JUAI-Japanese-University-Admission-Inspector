@@ -2,88 +2,103 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 
-import { Dropdown, Menu } from 'ant-design-vue';
-
 import { useCollectionJobsStore } from '../collection-jobs';
 import { useExplorerStore } from '../explorer';
 import ExplorerIcon from './explorer-icon.vue';
 
 /**
- * bar：桌面顶栏里的一行文字导航。
- * drawer：窄屏抽屉里的竖排导航。
+ * sidebar：桌面端可收起现代左侧边栏。
+ * drawer：窄屏抽屉里的完整竖排导航。
  */
-withDefaults(defineProps<{ variant?: 'bar' | 'drawer' }>(), {
-  variant: 'bar',
-});
+const props = withDefaults(
+  defineProps<{
+    collapsed?: boolean;
+    variant?: 'bar' | 'drawer' | 'sidebar';
+  }>(),
+  {
+    collapsed: false,
+    variant: 'sidebar',
+  },
+);
 const emit = defineEmits<{ navigate: [] }>();
 const store = useExplorerStore();
 const jobs = useCollectionJobsStore();
 const route = useRoute();
 
-const overflowPaths = [
-  '/japan-grad/experiences',
-  '/japan-grad/special-programs',
-];
-const primary = computed(() => [
+const wantedCount = computed(
+  () => store.labs.filter((item) => item.wantApply).length,
+);
+
+const workflowGroup = computed(() => [
   {
     to: '/japan-grad/overview',
     label: '申请总览',
     icon: 'home',
+    count: undefined,
     active: route.path === '/japan-grad/overview',
-  },
-  {
-    to: '/japan-grad/labs',
-    label: '老师/研究室',
-    icon: 'book',
-    active: route.path === '/japan-grad/labs',
-  },
-  {
-    to: '/japan-grad/experiences',
-    label: '经验帖',
-    icon: 'book',
-    active: route.path.startsWith('/japan-grad/experiences'),
-  },
-  {
-    to: '/japan-grad/files',
-    label: '文件管理',
-    icon: 'folder',
-    active: route.path === '/japan-grad/files',
-  },
-  {
-    to: '/japan-grad/universities',
-    label: '大学清单',
-    icon: 'grid',
-    count: store.universities.length,
-    active: route.path.startsWith('/japan-grad/universities'),
   },
   {
     to: '/japan-grad/journey',
     label: '修考之路',
-    icon: 'book',
-    count: store.labs.filter((item) => item.wantApply).length,
+    icon: 'notebook',
+    count: wantedCount.value > 0 ? wantedCount.value : undefined,
     active:
       route.path === '/japan-grad/journey' ||
       route.path.startsWith('/japan-grad/applications/'),
   },
   {
+    to: '/japan-grad/calendar',
+    label: '日历与待办',
+    icon: 'calendar',
+    count: undefined,
+    active: route.path === '/japan-grad/calendar',
+  },
+]);
+
+const directoryGroup = computed(() => [
+  {
+    to: '/japan-grad/universities',
+    label: '大学清单',
+    icon: 'grid',
+    count:
+      store.universities.length > 0 ? store.universities.length : undefined,
+    active: route.path.startsWith('/japan-grad/universities'),
+  },
+  {
+    to: '/japan-grad/labs',
+    label: '老师/研究室',
+    icon: 'book',
+    count: undefined,
+    active: route.path === '/japan-grad/labs',
+  },
+  {
+    to: '/japan-grad/experiences',
+    label: '前辈经验帖',
+    icon: 'book',
+    count: undefined,
+    active: route.path.startsWith('/japan-grad/experiences'),
+  },
+  {
     to: '/japan-grad/special-programs',
     label: '特殊入学项目',
     icon: 'folder',
+    count: undefined,
     active: route.path.startsWith('/japan-grad/special-programs'),
   },
 ]);
-const secondary = computed(() => [
+
+const toolsGroup = computed(() => [
   {
-    to: '/japan-grad/calendar',
-    label: '日历',
-    icon: 'book',
+    to: '/japan-grad/files',
+    label: '文件管理',
+    icon: 'folder',
     count: undefined,
-    active: route.path === '/japan-grad/calendar',
+    active: route.path === '/japan-grad/files',
   },
   {
     to: '/japan-grad/collection',
     label: '网址解析',
-    icon: 'search',
+    icon: 'globe',
     count: jobs.running || undefined,
     active: route.path.startsWith('/japan-grad/collection'),
   },
@@ -91,77 +106,62 @@ const secondary = computed(() => [
     to: '/japan-grad/ai',
     label: 'AI 管理',
     icon: 'chat',
+    count: undefined,
     active: route.path === '/japan-grad/ai',
   },
   {
     to: '/japan-grad/settings',
-    label: '设置',
-    icon: 'system',
+    label: '个人档案与设置',
+    icon: 'user',
+    count: undefined,
     active: route.path === '/japan-grad/settings',
   },
+]);
+
+const groups = computed(() => [
+  { key: 'workflow', title: '核心工作流', items: workflowGroup.value },
+  { key: 'directory', title: '院校情报库', items: directoryGroup.value },
+  { key: 'tools', title: '资料与设置', items: toolsGroup.value },
 ]);
 </script>
 
 <template>
-  <div class="jg-nav" :class="`is-${variant}`">
-    <nav class="jg-nav-group" aria-label="工作区导航">
+  <div
+    class="jg-nav"
+    :class="[`is-${props.variant}`, { 'is-collapsed': props.collapsed }]"
+  >
+    <nav
+      v-for="group in groups"
+      :key="group.key"
+      class="jg-nav-group"
+      :aria-label="group.title"
+    >
+      <div
+        v-if="!props.collapsed || props.variant === 'drawer'"
+        class="jg-nav-heading"
+      >
+        {{ group.title }}
+      </div>
       <RouterLink
-        v-for="item in primary.filter(
-          (entry) => variant === 'drawer' || !overflowPaths.includes(entry.to),
-        )"
+        v-for="item in group.items"
         :key="item.to"
         :to="item.to"
         class="jg-nav-link"
         :class="{ 'is-active': item.active }"
         :aria-current="item.active ? 'page' : undefined"
+        :title="
+          props.collapsed && props.variant === 'sidebar'
+            ? item.label
+            : undefined
+        "
         @click="emit('navigate')"
       >
-        <ExplorerIcon v-if="variant === 'drawer'" :name="item.icon" /><span>{{
-          item.label
-        }}</span><small v-if="item.count">{{ item.count }}</small>
-      </RouterLink>
-      <Dropdown v-if="variant === 'bar'" :trigger="['click']">
-        <button
-          class="jg-nav-link"
-          :class="{
-            'is-active': primary.some(
-              (item) => overflowPaths.includes(item.to) && item.active,
-            ),
-          }"
-          aria-label="更多工作区页面"
-        >
-          更多 <ExplorerIcon name="chevron" />
-        </button>
-        <template #overlay>
-          <Menu>
-            <Menu.Item
-              v-for="item in primary.filter((entry) =>
-                overflowPaths.includes(entry.to),
-              )"
-              :key="item.to"
-            >
-              <RouterLink :to="item.to">
-                {{ item.label }}
-              </RouterLink>
-            </Menu.Item>
-          </Menu>
+        <ExplorerIcon :name="item.icon" />
+        <template v-if="!props.collapsed || props.variant === 'drawer'">
+          <span class="jg-nav-text">{{ item.label }}</span>
+          <small v-if="item.count">{{ item.count }}</small>
         </template>
-      </Dropdown>
-    </nav>
-    <nav class="jg-nav-group is-secondary" aria-label="管理">
-      <h2 v-if="variant === 'drawer'" class="jg-nav-heading">管理</h2>
-      <RouterLink
-        v-for="item in secondary"
-        :key="item.to"
-        :to="item.to"
-        class="jg-nav-link"
-        :class="{ 'is-active': item.active }"
-        :aria-current="item.active ? 'page' : undefined"
-        @click="emit('navigate')"
-      >
-        <ExplorerIcon v-if="variant === 'drawer'" :name="item.icon" /><span>{{
-          item.label
-        }}</span><small v-if="item.count">{{ item.count }}</small>
+        <i v-else-if="item.count" class="jg-nav-dot" aria-hidden="true"></i>
       </RouterLink>
     </nav>
   </div>

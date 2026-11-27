@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { University } from './explorer';
+
 import { computed, ref, watch } from 'vue';
 
 import { App, Button, Checkbox, Input, Select } from 'ant-design-vue';
@@ -16,7 +18,14 @@ import {
 } from './japan-geography';
 import { vAccessibleSelect } from './select-accessibility';
 import { universityDisplayGeography } from './university-catalog';
+import {
+  formatYen,
+  universityBudgetTotals,
+  universityFees,
+} from './university-fees';
 import { usePagination } from './use-pagination';
+
+import './optical-views.css';
 
 const store = useExplorerStore();
 const { message } = App.useApp();
@@ -26,9 +35,11 @@ const editorOpen = ref(false);
 const reportOpen = ref(false);
 const comparisonOpen = ref(false);
 const selectedIds = ref<string[]>([]);
+
 const selectedUniversities = computed(() =>
   store.universities.filter((item) => selectedIds.value.includes(item.id)),
 );
+
 const visibleUniversities = computed(() => {
   const keyword = query.value.trim().toLowerCase();
   const results = store.universities.filter((item) =>
@@ -60,6 +71,7 @@ const visibleUniversities = computed(() => {
     ? results.toSorted((a, b) => a.name.localeCompare(b.name, 'zh-CN'))
     : results.toReversed();
 });
+
 watch(
   () => store.universities.map((item) => item.id),
   (ids) => {
@@ -73,6 +85,34 @@ function toggleCompare(id: string) {
   else if (selectedIds.value.length < 4) selectedIds.value.push(id);
   else message.info('一次最多对比 4 所大学，请先取消一个已选目标。');
 }
+
+function feeSpectrum(university: University) {
+  const fees = universityFees(university);
+  const budget = universityBudgetTotals(university);
+  const adm = Number(fees.admissionFee || 0);
+  const tui = Number(fees.annualTuition || 0);
+  const liv =
+    (Number(university.monthlyRent || 0) +
+      Number(university.monthlyLivingExpenses || 0)) *
+    12;
+  const sum = adm + tui + liv;
+  return {
+    hasData: sum > 0,
+    admPct: sum > 0 ? Math.max(12, Math.round((adm / sum) * 100)) : 0,
+    tuiPct: sum > 0 ? Math.max(20, Math.round((tui / sum) * 100)) : 0,
+    livPct:
+      sum > 0 && liv > 0 ? Math.max(12, Math.round((liv / sum) * 100)) : 0,
+    summary:
+      fees.admissionFee || fees.annualTuition
+        ? `入学金 ${fees.admissionFee ? `¥${formatYen(fees.admissionFee)}` : '待确认'} · 学费 ${fees.annualTuition ? `¥${formatYen(fees.annualTuition)}` : '待确认'}`
+        : '入学金与年度学费待确认',
+    total:
+      budget.firstYear === ''
+        ? '首年待确认'
+        : `¥ ${formatYen(budget.firstYear)}`,
+  };
+}
+
 const { page, pageSize, total, paged } = usePagination(visibleUniversities, [
   query,
   order,
@@ -81,30 +121,57 @@ const { page, pageSize, total, paged } = usePagination(visibleUniversities, [
 
 <template>
   <section class="juai-design juai-stack university-collection-page">
-    <header class="juai-entity-toolbar">
-      <div>
-        <h1 class="workspace-title" style="font-size: 28px">大学清单</h1>
-      </div>
-      <div class="detail-actions">
-        <Button
-          :disabled="!store.universities.length"
-          @click="reportOpen = true"
-        >
-          导出大学信息
-        </Button>
-        <Button
-          type="primary"
-          size="large"
-          class="icon-button"
-          @click="editorOpen = true"
-        >
-          <ExplorerIcon name="plus" />新增大学
-        </Button>
+    <!-- 现代日本大学图书馆全景视窗横幅 -->
+    <header class="op-library-banner op-stagger" style="
+
+--stagger: 0">
+      <img
+        class="op-library-bg"
+        src="/images/modern/library-gallery.jpg"
+        alt="现代日本大学图书馆木格栅阳光阅览长廊"
+        loading="eager"
+      />
+      <div class="op-library-scrim">
+        <div>
+          <span
+            style="
+              font-size: 11px;
+              font-weight: 700;
+              letter-spacing: 0.1em;
+              opacity: 0.86;
+            "
+          >
+            UNIVERSITY &amp; FEE SPECTRUM
+          </span>
+          <h1>大学清单</h1>
+          <p>
+            已收录 {{ store.universities.length }} 所院校 ·
+            {{ store.majors.length }} 个专攻 · {{ store.labs.length }} 个研究室
+          </p>
+        </div>
+        <div class="detail-actions">
+          <Button
+            :disabled="!store.universities.length"
+            @click="reportOpen = true"
+          >
+            导出大学信息
+          </Button>
+          <Button
+            type="primary"
+            size="large"
+            class="icon-button"
+            @click="editorOpen = true"
+          >
+            <ExplorerIcon name="plus" />新增大学
+          </Button>
+        </div>
       </div>
     </header>
 
     <template v-if="store.universities.length">
-      <div class="list-toolbar">
+      <div class="list-toolbar op-stagger" style="
+
+--stagger: 1">
         <Input
           v-model:value="query"
           allow-clear
@@ -135,63 +202,109 @@ const { page, pageSize, total, paged } = usePagination(visibleUniversities, [
         </Button>
       </div>
 
-      <div v-if="visibleUniversities.length" class="juai-university-grid">
+      <!-- 无框开放名录 + 分段首年费用光谱条 -->
+      <div v-if="visibleUniversities.length">
         <article
-          v-for="university in paged"
+          v-for="(university, idx) in paged"
           :key="university.id"
-          class="juai-university-entry"
+          class="op-uni-row op-stagger"
           :class="{ 'is-selected': selectedIds.includes(university.id) }"
+          :style="{ '--stagger': Math.min(idx + 2, 8) }"
         >
           <RouterLink
             :to="`/japan-grad/universities/${university.id}`"
             :aria-label="`查看${university.name}详情`"
-          />
-          <div class="juai-university-identity">
-            <UniversityLogo
-              :catalog-id="university.catalogId"
-              :logo-id="university.logoId"
-              :name="university.name"
-            />
-            <div>
+            class="op-uni-link"
+          >
+            <span class="op-medallion">
+              <UniversityLogo
+                :catalog-id="university.catalogId"
+                :logo-id="university.logoId"
+                :name="university.name"
+              />
+            </span>
+            <div class="op-identity">
               <h2>{{ university.name }}</h2>
-              <p
-                v-if="
-                  university.japaneseName &&
-                  university.japaneseName !== university.name
-                "
-              >
-                {{ university.japaneseName }}
+              <p>
+                <template
+                  v-if="
+                    university.japaneseName &&
+                    university.japaneseName !== university.name
+                  "
+                >
+                  {{ university.japaneseName }} ·
+                </template>
+                {{ university.category || '类型未确认' }} ·
+                {{
+                  compactUniversityLocation(
+                    universityDisplayGeography(university),
+                  ) || '所在地未确认'
+                }}
+                <template v-if="university.qsRank">
+                  · QS #{{ university.qsRank }}
+                </template>
               </p>
             </div>
+          </RouterLink>
+
+          <div class="op-spectrum">
+            <div class="op-spectrum-bar" aria-label="首年费用结构光谱">
+              <template v-if="feeSpectrum(university).hasData">
+                <span
+                  class="op-seg-1"
+                  :style="{ width: `${feeSpectrum(university).admPct}%` }"
+                ></span>
+                <span
+                  class="op-seg-2"
+                  :style="{ width: `${feeSpectrum(university).tuiPct}%` }"
+                ></span>
+                <span
+                  v-if="feeSpectrum(university).livPct > 0"
+                  class="op-seg-3"
+                  :style="{ width: `${feeSpectrum(university).livPct}%` }"
+                ></span>
+              </template>
+              <span v-else class="op-seg-3" style="width: 100%"></span>
+            </div>
+            <div class="op-spectrum-meta">
+              <span>{{ feeSpectrum(university).summary }}</span>
+              <strong>{{ feeSpectrum(university).total }}</strong>
+            </div>
           </div>
-          <div class="juai-tags">
-            <span>{{ university.category || '类型未确认' }}</span><span>{{
-              compactUniversityLocation(
-                universityDisplayGeography(university),
-              ) || '所在地未确认'
-            }}</span>
+
+          <div class="op-uni-actions">
+            <Checkbox
+              :checked="selectedIds.includes(university.id)"
+              :aria-label="`加入对比：${university.name}`"
+              @change="toggleCompare(university.id)"
+            />
+            <RouterLink
+              :to="`/japan-grad/universities/${university.id}`"
+              class="op-capsule-btn"
+            >
+              <span>
+                {{ store.schoolsFor(university.id).length }} 研究科 ·
+                {{ store.universityMajors(university.id).length }} 专攻
+              </span>
+              <ExplorerIcon name="arrow" />
+            </RouterLink>
           </div>
-          <div class="juai-university-footer">
-            <span>{{ store.schoolsFor(university.id).length }} 个研究科</span><span>{{ store.universityMajors(university.id).length }} 个专攻</span><span>查看大学 →</span>
-          </div>
-          <Checkbox
-            :checked="selectedIds.includes(university.id)"
-            :aria-label="`加入对比：${university.name}`"
-            @change="toggleCompare(university.id)"
-          />
         </article>
       </div>
+
       <div v-else class="search-empty">
         <ExplorerIcon name="search" />
         <h2>没有找到相关大学</h2>
         <p>试试其他名称、所在地或研究方向。</p>
         <Button @click="query = ''">清除搜索</Button>
       </div>
+
       <ListPagination
         v-model:page="page"
         v-model:page-size="pageSize"
         :total="total"
       />
+
       <div v-if="selectedIds.length" class="comparison-tray">
         <div class="tray-label">
           <ExplorerIcon name="compare" /><span>待对比</span>
@@ -226,6 +339,7 @@ const { page, pageSize, total, paged } = usePagination(visibleUniversities, [
         <span><ExplorerIcon name="building" />大学</span><ExplorerIcon name="chevron" /><span><ExplorerIcon name="book" />研究科</span><ExplorerIcon name="chevron" /><span><ExplorerIcon name="book" />专攻</span><ExplorerIcon name="chevron" /><span><ExplorerIcon name="folder" />研究室</span><ExplorerIcon name="chevron" /><span><ExplorerIcon name="user" />老师</span>
       </div>
     </section>
+
     <ProfileExportDialog
       v-model:open="reportOpen"
       scope="university"
