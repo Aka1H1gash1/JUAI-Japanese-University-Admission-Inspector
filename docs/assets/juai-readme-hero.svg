@@ -1,25 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
-  <title id="title">JUAI — Japan University Admission-Inspector / Japan University AI</title>
-  <desc id="desc">One name, two readings. A workspace for Japanese graduate school applications, with source-based AI assistance.</desc>
-  <rect width="1200" height="460" rx="24" fill="#f4f7fb"/>
-  <path d="M840 0h336a24 24 0 0 1 24 24v412a24 24 0 0 1-24 24H840Z" fill="#e9eff7"/>
-  <g fill="none" stroke="#d7e1ee" stroke-width="1">
-    <circle cx="1100" cy="410" r="220"/><circle cx="1100" cy="410" r="156"/>
-    <path d="M48 108h1104M48 365h1104"/>
-  </g>
-  <g font-family="'Avenir Next','Trebuchet MS',sans-serif">
-    <rect x="48" y="44" width="8" height="8" fill="#d43b33"/>
-    <text x="70" y="55" font-size="14" font-weight="600" letter-spacing="3" fill="#435775">YOUR NEXT CHAPTER, IN JAPAN.</text>
-    <text x="1148" y="55" text-anchor="end" font-size="13" letter-spacing="2" fill="#435775">READ / COMPARE / PLAN</text>
-    <text x="43" y="272" font-size="148" font-weight="800" font-style="italic" letter-spacing="-9" fill="#081d36">JU<tspan fill="#d43b33">AI</tspan></text>
-    <text x="52" y="319" font-size="15" letter-spacing="2" fill="#435775">ONE NAME. TWO WAYS FORWARD.</text>
-    <path d="M460 157v161" stroke="#bfccdd"/>
-    <text x="500" y="166" font-size="12" font-weight="600" letter-spacing="2" fill="#687e99">THE WORKSPACE</text>
-    <text x="500" y="205" font-size="27" fill="#081d36"><tspan font-weight="800">J</tspan>apan <tspan font-weight="800">U</tspan>niversity</text>
-    <text x="500" y="241" font-size="27" fill="#081d36"><tspan font-weight="800" fill="#d43b33">A</tspan>dmission-<tspan font-weight="800" fill="#d43b33">I</tspan>nspector</text>
-    <text x="500" y="286" font-size="12" font-weight="600" letter-spacing="2" fill="#687e99">THE INTELLIGENCE</text>
-    <text x="500" y="325" font-size="27" fill="#081d36"><tspan font-weight="800">J</tspan>apan <tspan font-weight="800">U</tspan>niversity <tspan font-weight="800" fill="#d43b33">AI</tspan></text>
-    <text x="50" y="413" font-size="19" fill="#081d36" font-family="'PingFang SC','Microsoft YaHei',sans-serif">看清出愿，走向合适的研究。</text>
-    <text x="1148" y="411" text-anchor="end" font-size="13" letter-spacing="1" fill="#435775">SOURCES FIRST. YOUR DECISION.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">JUAI — Japan University Admission-Inspector &amp; Japan University AI</title>
+  <desc id="desc">Optical Workspace for Japanese graduate school admissions: 819 universities, source-grounded AI extraction, and 7-stage human-in-the-loop application workflow.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <radialGradient id="auroraA" cx="82%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auroraB" cx="18%" cy="88%" r="42%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cobalt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="ringOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="60%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="ringInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="440" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="440" rx="24" fill="url(#dots)"/>
+  <rect width="1200" height="440" rx="24" fill="url(#auroraA)"/>
+  <rect width="1200" height="440" rx="24" fill="url(#auroraB)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="438.5" rx="23.25" fill="none" stroke="#e4e4e7" stroke-width="1.5"/>
+
+  <!-- Top Optical Telemetry Bar -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans', sans-serif">
+    <rect x="48" y="36" width="248" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+    <circle cx="65" cy="50" r="4" fill="#2563eb"/>
+    <text x="78" y="54" font-size="11" font-weight="700" letter-spacing="1.4" fill="#1d4ed8">OPTICAL WORKSPACE · v1.4</text>
+    <text x="1152" y="54" text-anchor="end" font-size="11" font-weight="600" letter-spacing="1.8" fill="#64748b">SOURCES FIRST · HUMAN IN THE LOOP</text>
+    <line x1="48" y1="82" x2="1152" y2="82" stroke="#e4e4e7" stroke-width="1"/>
+
+    <!-- Left Brand & Dual Meaning -->
+    <text x="46" y="196" font-size="96" font-weight="800" letter-spacing="-4.5" fill="#09090b">JU<tspan fill="url(#cobalt)">AI</tspan></text>
+    <text x="50" y="232" font-size="19" font-weight="600" fill="#18181b">看清出愿，走向合适的研究。</text>
+
+    <!-- Meaning 01 & 02 -->
+    <g transform="translate(50, 260)">
+      <rect width="310" height="68" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#e4e4e7"/>
+      <rect x="14" y="16" width="3" height="36" rx="1.5" fill="#1d4ed8"/>
+      <text x="28" y="31" font-size="11" font-weight="700" letter-spacing="1.2" fill="#2563eb">01 · ADMISSION-INSPECTOR</text>
+      <text x="28" y="51" font-size="13.5" font-weight="500" fill="#3f3f46">819 校档案 · 募集要项溯源 · 7 阶段推进</text>
+    </g>
+    <g transform="translate(374, 260)">
+      <rect width="310" height="68" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#e4e4e7"/>
+      <rect x="14" y="16" width="3" height="36" rx="1.5" fill="#0ea5e9"/>
+      <text x="28" y="31" font-size="11" font-weight="700" letter-spacing="1.2" fill="#0284c7">02 · JAPAN UNIVERSITY AI</text>
+      <text x="28" y="51" font-size="13.5" font-weight="500" fill="#3f3f46">OCR / 联网检索 · 文档问答 · 书信草稿</text>
+    </g>
+
+    <!-- Right Optical Concentric Progress & 7-Stage Stream Card -->
+    <g transform="translate(724, 108)">
+      <rect width="428" height="248" rx="20" fill="#ffffff" fill-opacity="0.9" stroke="#dbeafe" stroke-width="1.25"/>
+      <!-- Concentric Dual SVG Rings -->
+      <g transform="translate(96, 108)">
+        <circle r="60" fill="none" stroke="#eff6ff" stroke-width="9"/>
+        <circle r="60" fill="none" stroke="url(#ringOuter)" stroke-width="9" stroke-linecap="round" stroke-dasharray="285 377" transform="rotate(-90)"/>
+        <circle r="43" fill="none" stroke="#f0f9ff" stroke-width="7"/>
+        <circle r="43" fill="none" stroke="url(#ringInner)" stroke-width="7" stroke-linecap="round" stroke-dasharray="195 270" transform="rotate(-90)"/>
+        <text y="-2" text-anchor="middle" font-size="22" font-weight="800" fill="#09090b">76%</text>
+        <text y="16" text-anchor="middle" font-size="10" font-weight="600" letter-spacing="1" fill="#64748b">READINESS</text>
+      </g>
+
+      <!-- Telemetry Metrics -->
+      <text x="184" y="48" font-size="11" font-weight="700" letter-spacing="1.3" fill="#2563eb">APPLICATION TRAJECTORY</text>
+      <text x="184" y="74" font-size="17" font-weight="700" fill="#09090b">修考全景轨迹与材料进度</text>
+
+      <rect x="184" y="92" width="216" height="34" rx="9" fill="#f8fafc" stroke="#e4e4e7"/>
+      <circle cx="200" cy="109" r="4" fill="#1d4ed8"/>
+      <text x="212" y="113" font-size="12" font-weight="600" fill="#27272a">目标研究室 · 阶段与材料同步</text>
+
+      <rect x="184" y="134" width="216" height="34" rx="9" fill="#f8fafc" stroke="#e4e4e7"/>
+      <circle cx="200" cy="151" r="4" fill="#0ea5e9"/>
+      <text x="212" y="155" font-size="12" font-weight="600" fill="#27272a">教授书信舱 · 人工审核不自动发</text>
+
+      <!-- 7-Node Connected Pipeline -->
+      <line x1="34" y1="206" x2="394" y2="206" stroke="#e2e8f0" stroke-width="2"/>
+      <line x1="34" y1="206" x2="214" y2="206" stroke="#2563eb" stroke-width="2.5"/>
+      <g font-size="9.5" font-weight="600" text-anchor="middle">
+        <circle cx="34" cy="206" r="6" fill="#1d4ed8"/><text x="34" y="228" fill="#1e3a8a">资料准备</text>
+        <circle cx="94" cy="206" r="6" fill="#1d4ed8"/><text x="94" y="228" fill="#1e3a8a">联系教授</text>
+        <circle cx="154" cy="206" r="6" fill="#2563eb"/><text x="154" y="228" fill="#1e3a8a">教授面谈</text>
+        <circle cx="214" cy="206" r="8" fill="#2563eb" fill-opacity="0.2"/><circle cx="214" cy="206" r="5" fill="#2563eb"/><text x="214" y="228" fill="#1d4ed8">内诺确认</text>
+        <circle cx="274" cy="206" r="5.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="274" y="228" fill="#64748b">出愿提交</text>
+        <circle cx="334" cy="206" r="5.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="334" y="228" fill="#64748b">笔试面试</text>
+        <circle cx="394" cy="206" r="5.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="394" y="228" fill="#64748b">结果入学</text>
+      </g>
+    </g>
+
+    <!-- Bottom Horizon Bar -->
+    <line x1="48" y1="380" x2="1152" y2="380" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="50" y="408" font-size="12.5" font-weight="600" fill="#52525b">Online Cloud (MySQL 8.4)  ·  Portable Local Edition (SQLite)  ·  BYOK Multi-Model AI</text>
+    <text x="1152" y="408" text-anchor="end" font-size="12.5" font-weight="700" fill="#1d4ed8">gotojuai.online →</text>
   </g>
 </svg>

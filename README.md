@@ -3,124 +3,152 @@
 </p>
 
 <p align="center">
-  <img src="apps/web-antd/public/juai-logo.png" alt="JUAI" width="190" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web-antd/public/juai-logo-dark.png" />
+    <img src="apps/web-antd/public/juai-logo.png" alt="JUAI" width="184" />
+  </picture>
 </p>
 
 <h1 align="center">JUAI · 看清出愿，走向合适的研究。</h1>
 
 <p align="center">
-  <strong>Japan University Admission-Inspector</strong><br />
-  也是 <strong>Japan University AI</strong>。<br />
-  为日本大学院申请，把信息读清，把选择理顺，把下一步落到日程。
+  <strong>Japan University Admission-Inspector</strong> × <strong>Japan University AI</strong><br />
+  面向日本大学院（修士 / 博士）申请者的现代一站式考学工作台。<br />
+  把官网与募集要项读清，把院校与研究室理顺，把书信、材料与下一步落到日程。
 </p>
 
 <p align="center">
-  <a href="https://gotojuai.online"><strong>打开在线工作区</strong></a> ·
-  <a href="https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases">下载本地版</a> ·
+  <a href="https://gotojuai.online"><strong>打开在线工作台 (gotojuai.online)</strong></a> ·
+  <a href="https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases"><strong>下载本地便携版</strong></a> ·
+  <a href="#界面速览">界面速览</a> ·
   <a href="#使用方式">使用方式</a> ·
-  <a href="#从源码运行">开发说明</a>
+  <a href="#从源码运行">源码开发</a>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-081d36?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Vue_3-TypeScript-435775?style=flat-square" alt="Vue 3 / TypeScript" />
-  <img src="https://img.shields.io/badge/Storage-SQLite-435775?style=flat-square" alt="SQLite" />
-  <img src="https://img.shields.io/badge/AI-Bring_Your_Own_API-d43b33?style=flat-square" alt="使用自己的模型 API" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18181b?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Frontend-Vue_3_·_TypeScript-2563eb?style=flat-square" alt="Vue 3 / TypeScript" />
+  <img src="https://img.shields.io/badge/Storage-MySQL_8.4_·_SQLite-0284c7?style=flat-square" alt="MySQL 8.4 & SQLite" />
+  <img src="https://img.shields.io/badge/Catalog-819_Universities-3f3f46?style=flat-square" alt="819 Japanese Universities" />
+  <img src="https://img.shields.io/badge/AI-Bring_Your_Own_API-1d4ed8?style=flat-square" alt="Bring Your Own Model API" />
 </p>
 
-![JUAI：Japan University Admission-Inspector，也是 Japan University AI](docs/assets/juai-readme-hero.svg)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/juai-readme-hero-dark.svg" />
+    <img src="docs/assets/juai-readme-hero-light.svg" alt="JUAI — Japan University Admission-Inspector & Japan University AI" width="100%" />
+  </picture>
+</p>
+
+---
 
 ## 一个名字，两层含义
 
-**J**apan **U**niversity **A**dmission-**I**nspector，让分散在官网、募集要项与邮件里的申请信息有据可查。<br />
-**J**apan **U**niversity **AI**，让 AI 帮你寻找来源、阅读资料、提取要求，再由你核对与决定。
+- **Japan University Admission-Inspector**：让分散在大学官网、募集要项 PDF、历年过去问与教授往来邮件里的出愿信息**有据可查、可溯源对照**。
+- **Japan University AI**：让 AI 辅助你发现官方来源、阅读日英资料、结构化提取科目与日程、润色联络草稿，再**由你亲自核对与拍板**。
 
-JUAI 面向准备报考日本修士、博士的学生。从第一所感兴趣的大学，到具体研究室、老师和每一次出愿，把选校、资料、过去问、联络、材料与待办放进同一个工作区。
+从第一所感兴趣的大学，到具体的研究科、专攻、研究室、指导教员与每一次出愿批次，JUAI 将**院校情报库、7 阶段申请推进、教授书信舱、PDF 批注研读与日程日历**融合在同一个清爽的光感工作台（Optical Workspace）中。
+
+---
+
+## 界面速览
+
+全新 **Optical Workspace** 采用无嵌套方框堆叠的开放画布、可收起现代左侧边栏（支持 `[` 快捷键与移动端抽屉）、底部悬浮毛玻璃命令坞与原生浅色 / 深色双主题（GitHub 页面将随你的系统外观自动切换对应主题截图）：
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-overview-dark.jpg" />
+    <img src="docs/assets/showcase-overview-light.jpg" alt="JUAI 申请总览与全景轨迹" width="100%" />
+  </picture>
+  <br />
+  <sub><strong>申请总览轨迹</strong> · 同心双环进度仪、Horizon 考试日程标尺与 7 节点贯通目标流向图</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-universities-dark.jpg" />
+        <img src="docs/assets/showcase-universities-light.jpg" alt="JUAI 院校光谱与首年费用组成" width="100%" />
+      </picture>
+      <p align="center"><sub><strong>院校光谱清单</strong> · 内置 819 校名录与校徽、首年入学金/学费/生活费光谱对比</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-workbench-dark.jpg" />
+        <img src="docs/assets/showcase-workbench-light.jpg" alt="JUAI 7阶段申请工作台与教授书信舱" width="100%" />
+      </picture>
+      <p align="center"><sub><strong>7 阶段申请与书信工作台</strong> · 阶段记录、材料完成度与 ZIP 打包、往来邮件与未发送草稿</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## 人在回路：由人驱动，AI 辅助
 
-**人是整个系统的核心驱动者。** 你来设定目标、主动发起任务、核对来源与 AI 输出、修订内容、选择采纳结果，并决定下一步行动。AI 负责辅助查找、阅读、提取和整理信息；申请决策与进度推进由人掌握，邮件草稿也由你审核并自行发送，JUAI 不自动发送。
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/juai-workflow-dark.svg" />
+    <img src="docs/assets/juai-workflow-light.svg" alt="JUAI 人在回路工作流闭环" width="100%" />
+  </picture>
+</p>
 
-**人设定目标 → AI 查找与整理 → 人核对与修订 → 人确认采纳 → 人决定下一步。**
+**人是整个系统的核心驱动者。** 你来设定考学目标、主动发起解析任务、对照原件核验 AI 输出、修订内容、选择采纳入档，并决定下一步行动：
 
-> **AI 负责帮助整理，你负责确认选择。** 招生要求、材料与日期以大学最新官方原文为准；AI 草稿经核对确认后才写入档案。
+> [!IMPORTANT] **AI 负责整理溯源，你掌握每一次确认与发信。**
+>
+> - **原件优先**：招生资格、提交材料、考试科目与截止日期均保留来源并须以大学最新官方原文为准；未经核实的学生构成或日期明确保持「待确认」，绝不伪造或置零。
+> - **只新增不静默覆盖**：AI 导入默认采用只新增（`create_only`）与人工核对策略，重新解析不会静默覆盖你已确认的档案字段。
+> - **绝不自动发信**：AI 辅助起草的套磁或回复内容仅保存至目标专属的「未发送草稿」，由你审核修改后自行发送。
 
-## 从「想考哪里」到「下一步做什么」
+---
 
-| 你正在做的事 | JUAI 怎样帮你 |
-| --- | --- |
-| **找到适合的研究方向** | 按大学 → 研究科 → 专攻 → 研究室 → 老师建立档案，搜索方向、标记想考、比较目标，记录费用与预算。 |
-| **读懂官网与募集要项** | 从网址或文件发起解析，保存来源与原件，核对 AI 提取的材料、具体科目、时间和特殊要求。官方联网搜索可补充发现来源。 |
-| **整理每一年的文件** | 独立文件管理，按学校、研究科、专攻、年份和类型筛选；归档募集要项、过去问、答案、特殊文件与论文。 |
-| **一边阅读，一边积累** | 工作区内阅读 PDF，搜索、缩放、批注和记录笔记；通过文档 AI 问答定位原文，保留可回看的引用。 |
-| **参考前人的申请经历** | 独立经验帖专栏按大学进入，汇总该校不同研究科与专攻的帖子；卡片并排展示来源、年份与摘要，支持筛选、手动添加及搜索核对收录。 |
-| **准备联络与修考** | 修考之路汇总目标研究室，教授联络看板保留各段经历；过去问专区按所属与年份整理试题及对应答案。 |
-| **把事情落实到日期** | 材料与待办分开管理，支持智能导入和手动新增；申请总览、日历与时间线汇总近期安排，支持 Excel 和日历导出。 |
+## 核心能力矩阵
 
-**资料多了也能好找。** 大学、研究科、专攻、研究室、老师、修考之路清单及文件管理支持分页，每页可选 12／24／48 条；搜索仍覆盖完整数据。快速跳转支持 `⌘K`／`Ctrl+K`，直达对应档案。
+| 考学场景 | JUAI 提供的能力 |
+| :-- | :-- |
+| **819 校目录与五级档案** | 内置 819 所日本大学公共目录与本地校徽（与个人记录严格隔离）；按 **大学 → 研究科 → 专攻 → 研究室 → 教授** 建立结构化档案，支持最多 4 校横向对比与首年预算光谱测算。 |
+| **7 阶段申请推进与书信舱** | 围绕目标研究室打通 **资料准备 → 联系教授 → 教授面谈 → 内诺确认 → 出愿提交 → 笔试与面试 → 结果与入学** 全流程；独立管理材料完成度与一键导出材料 ZIP，集中归档往来邮件与 AI 辅助草稿。 |
+| **官网与募集要项解析** | 支持从官方网址或上传文件发起解析，接入 DeepSeek 原生 OCR、Files 与官方联网搜索；结构化提取出愿时间、考试科目、免试条件与材料清单供人工逐项采纳。 |
+| **工作区内 PDF 研读与过去问** | 按学校、研究科、专攻、年份与类型管理募集要项、过去问、参考答案与论文；内置 PDF 阅读器支持全文检索、缩放、高亮批注与笔记，支持带原文引用的文档 AI 问答。 |
+| **前辈经验帖专栏** | 按大学进入独立经验帖视图，跨研究科与专攻汇总申请复盘；并排卡片清晰展示年份、来源与核心摘要，支持多维筛选、手动记录与搜索核对收录。 |
+| **总览日历与多格式阶段导出** | 申请总览、修考之路、7 列月历与时间线同源联动；支持 `⌘K` / `Ctrl+K` 全局搜索直达与 12 / 24 / 48 条分页；大学、备选与心仪研究室支持导出 **Excel** 与浏览器本地生成的中日文内嵌字体 **A4 PDF**（概览版 / 阶段版 / 详细版），内容不上传第三方。 |
 
-<details>
-<summary><strong>界面一瞥 · 欢迎页的日间与深色模式</strong></summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="design/screenshots/welcome-desktop-dark.png" />
-  <img src="design/screenshots/welcome-desktop-light.png" alt="JUAI 欢迎页，支持浅色与深色模式" width="100%" />
-</picture>
-
-界面支持桌面与手机布局。这里展示欢迎页；具体业务功能以当前版本为准。
-
-</details>
+---
 
 ## 使用方式
 
-### 在线版 · 在不同设备继续整理
+JUAI 提供**在线云端版**与**本地便携浏览器版**两种独立使用形态，可根据隐私偏好与跨设备需求自由选择：
 
-打开 **[gotojuai.online](https://gotojuai.online)**，注册并验证邮箱后进入个人工作区。支持登录、邮箱找回密码、独立资料空间及文件管理；资料保存在服务器，手机也可通过网页访问。
+| 对比维度 | 在线云端版 (`gotojuai.online`) | 本地便携版 (`GitHub Releases`) |
+| :-- | :-- | :-- |
+| **适用场景** | 多设备随时登录查看、手机端浏览管理 | 资料完全留在本地电脑、离线整理归档 |
+| **数据存储** | 服务器独立隔离个人空间（MySQL 8.4），支持个人完整导出并转为便携 SQLite | 本机独立目录 `~/Documents/JapanGradWorkspace`（SQLite），与浏览器缓存解耦 |
+| **多端访问** | 电脑与手机网页直接登录访问 | 电脑运行期间可按需临时开启同 Wi-Fi 局域网访问 |
+| **AI 与采集** | 用户自带模型 API（BYOK）；公开网页由服务端抓取，需登录态网页可配对 Chrome 连接器 | 用户自带模型 API，或接入本机可用的 Codex / Agent 等本地能力 |
+| **安装要求** | 浏览器打开即用 | 解压即用（内置运行时，无需安装 Node.js、pnpm 或数据库） |
 
-AI 功能需要配置自己的模型 API。公开网页可由服务器读取；需要日常 Chrome 登录态的采集，可在「设备」页面下载并配对连接器，由已授权电脑完成读取。
+> [!NOTE]
+>
+> - **独立版本无自动同步**：在线版与本地便携版相互独立，不提供后台自动云同步。
+> - **在线版登录态连接器说明**：公开网页可直接读取；需要复用日常 Chrome 登录态采集时，可在「设备」页下载并配对桌面连接器（当前已完整验证 **macOS Apple Silicon + Chrome 144+**，使用 ad-hoc 签名尚未 Apple 公证，首次启动需在「系统设置 → 隐私与安全性」手动允许；Windows 与 Intel Mac 连接器尚未完成交付验证）。
+> - **本地便携版快速启动**：前往 [GitHub Releases](https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases) 下载对应平台（Windows x64 / macOS Apple Silicon / macOS Intel）便携包，解压后双击 **JUAI** 即可自动拉起本地服务并在浏览器打开工作台。备份与恢复详见[本地使用说明](local-server/USER_GUIDE.md)，版本记录见[本地版发布说明](browser/RELEASE_NOTES.md)。
 
-> 连接器当前已验证 **macOS Apple Silicon + Chrome 144 或更新版本**。手机可使用网页，但登录态采集仍需要授权电脑在线。Mac 包尚未公证，首次打开可能需要在系统设置中手动允许；Windows／Intel Mac 连接器尚未完成交付验证。
+---
 
-### 本地版 · 资料留在自己的电脑
+## AI 与资料安全边界
 
-前往 **[GitHub Releases](https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases)** 选择对应平台的便携 ZIP。已有 Windows x64、macOS Apple Silicon 与 macOS Intel 本地浏览器版；请以各发布页的支持说明为准。
+- **连续溯源链路**：官方搜索、网页抓取、PDF 研读与草稿核对构成完整闭环；搜索引擎摘要仅作线索发现，不直接作为档案入库依据。
+- **扫描件核验提示**：影印版或扫描 PDF 依赖 OCR / 视觉识别，可能存在字符误差；课程科目附表、英语成绩有效期与免试条款请务必对照原件核实。
+- **模型兼容状态**：DeepSeek 官方联网搜索、OCR 与文件接口已完成真实调用验证；OpenAI 原生搜索具备契约测试覆盖（实际可用性取决于账号权限与模型支持）。
+- **公网与本机权限隔离**：本机 Codex、STDIO MCP 等本地执行能力仅存在于本地版，绝不会在公网在线服务器上开放为任意命令执行入口。
 
-1. 解压软件包，双击 **JUAI**。
-2. 启动器运行内置数据服务，优先通过现有 Chrome 打开工作台。
-3. 添加大学或研究室，上传资料，开始整理。
-
-无需另装 Node.js、pnpm、Electron 或数据库。默认资料目录为 `~/Documents/JapanGradWorkspace`，资料独立于浏览器缓存和软件目录。可在「设置 → 本地工作区」备份，具体恢复步骤见[使用说明](local-server/USER_GUIDE.md)。
-
-本地版可以临时开启同 Wi-Fi 手机访问；这与服务器在线版是两种使用方式，**不提供两者之间的自动同步**。
-
-| | 在线版 | 本地浏览器版 |
-| --- | --- | --- |
-| 数据位置 | 服务器上的个人空间 | 自己电脑的工作区 |
-| 多设备访问 | 登录网站使用 | 电脑运行时可按需开启局域网入口 |
-| AI 接入 | 用户自带 API；支持 Chrome 连接器 | 用户自带 API、本机可用的 Codex／Agent 等入口 |
-| 日常运行 | 浏览器即可；登录态采集需连接器 | 双击启动器，使用内置运行时 |
-
-在线版与本地发行包分别管理版本。仓库当前源码的功能可能领先于已发布的本地 ZIP；更新记录见 [v1.3 本地版说明](browser/RELEASE_NOTES.md)。
-
-## 一条自己的修考路线
-
-1. **建目标**：整理大学、研究科与专攻，记录感兴趣的研究室和老师。
-2. **读来源**：解析官网与募集要项，逐项核对材料、科目、适用条件和日期。
-3. **存资料**：按年份归档文件，在过去问和论文里留下自己的阅读记录。
-4. **排下一步**：把研究室加入修考之路，推进联络、准备材料和有日期的待办。
-5. **比较与复盘**：对比方向、考试安排和预算，导出 Excel 或日历，持续调整选择。
-
-## AI 与资料边界
-
-- 官方搜索、网页读取、PDF 阅读和草稿核对是连续流程；搜索摘要不直接作为档案字段依据。
-- 解析新增下级时优先关联已有上级；更新以本级为范围，研究室可选导入已识别的负责人老师。
-- 扫描件需要 OCR 或图片识别，可能存在文字误差；课程附表、免试条件和日期应结合原件核对。
-- DeepSeek 官方搜索已做真实调用验证。OpenAI 原生搜索适配已有契约测试，尚未使用真实 OpenAI Key 完成验收；可用性取决于模型、账号与服务商支持。
-- 在线版与本地版的 AI 配置及权限不同。本机 Codex、STDIO MCP 等本机能力不会开放为公网服务器的任意执行入口。
+---
 
 ## 从源码运行
 
-需要 **Node.js 24** 与项目指定版本的 **pnpm**。
+开发环境需安装 **Node.js 24** 与项目锁定的 **pnpm** 版本：
 
 ```sh
 git clone https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector.git
@@ -129,63 +157,59 @@ pnpm install
 pnpm setup:japangrad-server
 ```
 
-开发时使用两个终端：
+启动本地开发服务器（使用两个终端）：
 
 ```sh
-# 终端 1：本地数据服务
+# 终端 1：启动本地数据与解析服务
 pnpm dev:japangrad
 
-# 终端 2：前端
+# 终端 2：启动前端开发热更新
 pnpm --filter @vben/web-antd dev --host 127.0.0.1 --port 5666
 ```
 
-打开 `http://127.0.0.1:5666/japan-grad/overview`。
+随后在浏览器访问 `http://127.0.0.1:5666/japan-grad/overview`。
 
-构建并运行本地浏览器版：
+构建生产前端并启动本地便携浏览器模式：
 
 ```sh
 pnpm build:japangrad
 pnpm start:browser
 ```
 
-此公开仓库维护本地完整产品与共享业务核心。在线平台的账号、管理员和部署入口由独立服务器仓库维护；运行此仓库不会自动获得在线平台的账号系统。
+> 此公开仓库维护完整的本地产品与共享业务核心；在线多租户平台的账号体系、管理后台与部署编排由独立私有服务仓库通过固定 submodule 维护。
 
 <details>
-<summary><strong>项目结构与更多文档</strong></summary>
+<summary><strong>项目目录结构与参考文档</strong></summary>
 
 ```text
-apps/web-antd/       Vue 界面、业务页面与品牌资源
-browser/            浏览器启动器、便携包与发布验证
-local-server/       本地 API、SQLite、文件与解析服务
-packages/           共享组件与框架能力
-internal/           构建、类型与代码规范工具
-docs/japangrad/     产品需求与开发记录
-docs/assets/        README 品牌横幅
-design/             设计记录与界面预览
-LICENSES/           第三方许可声明
+apps/web-antd/       Vue 3 前端应用、Optical Workspace 视图与静态校徽资源
+browser/            本地便携浏览器版启动器、打包脚本与发行校验
+local-server/       Node.js 本地 API、SQLite 持久化、文件归档与 AI 解析服务
+packages/           工作区共享组件、图标、偏好与基础设施包
+internal/           构建配置、TypeScript 规范与代码质量工具链
+docs/               设计规范、架构记录与 README 视觉资产 (docs/assets/)
+design/             界面演进存档与早期视觉预览
+LICENSES/           第三方开源组件许可声明
 ```
 
-- [使用说明](local-server/USER_GUIDE.md)
-- [开发与数据说明](apps/web-antd/src/views/japan-grad/README.md)
-- [本地浏览器版发布说明](browser/RELEASE_NOTES.md)
-- [产品需求](docs/japangrad/PRD.md)
-- [设计记录](design/REDESIGN.md)
+- [本地版用户使用与备份指南](local-server/USER_GUIDE.md)
+- [业务模块开发与数据结构说明](apps/web-antd/src/views/japan-grad/README.md)
+- [本地浏览器版发布记录](browser/RELEASE_NOTES.md)
+- [早期产品需求归档](docs/japangrad/PRD.md)
+- [界面重设计记录](design/REDESIGN.md)
 
 </details>
 
-## 技术与开源
+---
 
-Vue 3 · TypeScript · Ant Design Vue · Vite · Node.js · SQLite。
+## 技术栈与开源许可
 
-项目基于 [Vue Vben Admin](https://github.com/vbenjs/vue-vben-admin) 开发，采用 [MIT License](LICENSE)。共享框架及组件沿用其实现，第三方声明见 [LICENSES/Vue-Vben-Admin.txt](LICENSES/Vue-Vben-Admin.txt)。
+- **技术栈**：Vue 3 · TypeScript · Ant Design Vue · Vite · Node.js 24 · SQLite（本地便携版）/ MySQL 8.4（在线平台）。
+- **开源协议**：本项目基于 [Vue Vben Admin](https://github.com/vbenjs/vue-vben-admin) 构建，采用 [MIT License](LICENSE) 开源；共享底座的第三方声明详见 [LICENSES/Vue-Vben-Admin.txt](LICENSES/Vue-Vben-Admin.txt)。
+- **字体许可说明**：浏览器端离线 PDF 导出所使用的内嵌中日文字体，由 [Google Fonts Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) 可变字体实例化为 400 字重静态 TrueType（遵循 [SIL Open Font License 1.1](apps/web-antd/public/fonts/OFL.txt)），按需加载并完整嵌入以保障跨平台阅读器排版一致（导出 PDF 体积通常约 6 MB 起）。
 
-<p align="center"><strong>JUAI</strong><br />让每一次出愿，都更接近想做的研究。</p>
-
-
-## 老师与研究室概览、阶段档案导出
-
-独立「老师/研究室」入口提供卡片与横栏，粗略浏览学校、研究方向、外国人学生情况、语言要求及联络阶段。备选指全部已收录研究室，心仪指标记「想考」的研究室；更细的学校、研究科、阶段、外国人学生及语言关键词筛选位于修考之路。未核对的学生构成保持待确认，不根据姓名推断国籍；可在研究室编辑中记录来源和说明。
-
-大学清单、备选概览、心仪研究室均可导出Excel和PDF。导出支持概览版、阶段版和详细版，自动参考主要联系老师阶段，也能为选校、联络、面试、出愿、结果复盘手动选择用途。原有自选字段Excel保留。PDF在浏览器生成，使用内嵌中日文字体与A4分页，不上传导出内容给第三方。
-
-PDF字体由[Google Fonts Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)的可变字体实例化为400字重静态TrueType，许可证见[OFL](apps/web-antd/public/fonts/OFL.txt)。字体按需加载；为保证阅读器兼容而完整嵌入，PDF可能约6MB起。
+<p align="center">
+  <br />
+  <strong>JUAI · Japan University Admission-Inspector</strong><br />
+  <sub>让每一次出愿，都更接近真正想做的研究。</sub>
+</p>

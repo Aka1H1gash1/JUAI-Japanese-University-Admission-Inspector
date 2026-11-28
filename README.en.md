@@ -3,190 +3,215 @@
 </p>
 
 <p align="center">
-  <img src="apps/web-antd/public/juai-logo.png" alt="JUAI" width="190" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web-antd/public/juai-logo-dark.png" />
+    <img src="apps/web-antd/public/juai-logo.png" alt="JUAI" width="184" />
+  </picture>
 </p>
 
-<h1 align="center">JUAI · Understand admissions. Find research that fits.</h1>
+<h1 align="center">JUAI · Understand admissions. Pursue research that fits.</h1>
 
 <p align="center">
-  <strong>Japan University Admission-Inspector</strong><br />
-  Also <strong>Japan University AI</strong>.<br />
-  Read the requirements, organize your choices, and plan your next step toward graduate study in Japan.
+  <strong>Japan University Admission-Inspector</strong> × <strong>Japan University AI</strong><br />
+  A modern, source-grounded workspace for Master’s and Doctoral applications in Japan.<br />
+  Decode official guidelines, structure target laboratories, and turn correspondence, materials, and deadlines into a clear trajectory.
 </p>
 
 <p align="center">
-  <a href="https://gotojuai.online"><strong>Open the online workspace</strong></a> ·
-  <a href="https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases">Download the local edition</a> ·
-  <a href="#usage">Usage</a> ·
+  <a href="https://gotojuai.online"><strong>Open Online Workspace (gotojuai.online)</strong></a> ·
+  <a href="https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases"><strong>Download Local Edition</strong></a> ·
+  <a href="#interface-tour">Interface Tour</a> ·
+  <a href="#two-ways-to-use-juai">Editions</a> ·
   <a href="#running-from-source">Development</a>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-081d36?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Vue_3-TypeScript-435775?style=flat-square" alt="Vue 3 / TypeScript" />
-  <img src="https://img.shields.io/badge/Storage-SQLite-435775?style=flat-square" alt="SQLite" />
-  <img src="https://img.shields.io/badge/AI-Bring_Your_Own_API-d43b33?style=flat-square" alt="Bring your own model API" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18181b?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Frontend-Vue_3_·_TypeScript-2563eb?style=flat-square" alt="Vue 3 / TypeScript" />
+  <img src="https://img.shields.io/badge/Storage-MySQL_8.4_·_SQLite-0284c7?style=flat-square" alt="MySQL 8.4 & SQLite" />
+  <img src="https://img.shields.io/badge/Catalog-819_Universities-3f3f46?style=flat-square" alt="819 Japanese Universities" />
+  <img src="https://img.shields.io/badge/AI-Bring_Your_Own_API-1d4ed8?style=flat-square" alt="Bring Your Own Model API" />
 </p>
 
-![JUAI: Japan University Admission-Inspector and Japan University AI](docs/assets/juai-readme-hero.svg)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/juai-readme-hero-dark.svg" />
+    <img src="docs/assets/juai-readme-hero-light.svg" alt="JUAI — Japan University Admission-Inspector & Japan University AI" width="100%" />
+  </picture>
+</p>
 
-## One name, two meanings
+---
 
-**J**apan **U**niversity **A**dmission-**I**nspector keeps admissions information from university websites, application guidelines, and emails traceable to its sources.<br />
-**J**apan **U**niversity **AI** helps you find sources, read documents, and extract requirements for your review and decisions.
+## One Name, Two Meanings
 
-JUAI is a workspace for students applying to master's and doctoral programs in Japan. From your first university of interest to specific laboratories, faculty members, and application rounds, it brings school research, documents, past exam papers, correspondence, application materials, and tasks together.
+- **Japan University Admission-Inspector** keeps scattered requirements across university websites, application guideline PDFs, past exam papers, and faculty emails **traceable to their original sources**.
+- **Japan University AI** assists you in discovering official pages, reading Japanese/English documents, extracting structured exam schedules, and drafting correspondence — **always reviewed and confirmed by you**.
 
-## Human-in-the-loop: people drive the system
+From your first university of interest to specific graduate schools, programs, laboratories, faculty members, and admission rounds, JUAI unifies **school intelligence, a 7-stage application pipeline, a professor correspondence workbench, in-app PDF annotation, and calendar planning** inside a single **Optical Workspace**.
 
-**You are the system's core driver.** You define your goals, initiate tasks, review sources and AI output, make corrections, choose what to save, and decide the next step. AI assists with searching, reading, extracting, and organizing information; application decisions and progress remain under your control. Email drafts are reviewed and sent by you, never automatically by JUAI.
+---
 
-**You set the goal → AI finds and organizes information → You review and revise → You confirm what to save → You decide what happens next.**
+## Interface Tour
 
-> **AI helps organize; you make the decisions.** Admissions requirements, documents, and dates should be checked against the university's latest official materials. AI drafts enter your records after your review and confirmation.
+The **Optical Workspace** replaces rigid admin box-stacking with an open atmospheric canvas, a collapsible modern left sidebar (`[` shortcut + mobile drawer), a floating frosted-glass command dock, and native light/dark themes (screenshots below adapt automatically to your GitHub color scheme):
 
-## From “where should I apply?” to “what should I do next?”
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-overview-dark.jpg" />
+    <img src="docs/assets/showcase-overview-light.jpg" alt="JUAI Application Overview and Trajectory" width="100%" />
+  </picture>
+  <br />
+  <sub><strong>Application Overview Trajectory</strong> · Concentric dual SVG progress rings, Horizon exam ruler, and 7-stage target streams</sub>
+</p>
 
-| What you are working on | How JUAI helps |
-| --- | --- |
-| **Finding a suitable research direction** | Build records from university → graduate school → program → laboratory → faculty member. Search research areas, mark application targets, compare options, and track costs and budgets. |
-| **Understanding websites and application guidelines** | Start analysis from a URL or file, retain sources and original documents, and review AI-extracted materials, exam subjects, dates, and special requirements. Official web search helps discover additional sources. |
-| **Organizing files by year** | Filter files by university, graduate school, program, year, and type. Archive application guidelines, past papers, answers, supplementary files, and research papers. |
-| **Reading and building your knowledge** | Read PDFs within the workspace, search, zoom, annotate, and take notes. Document AI Q&A helps locate passages while retaining citations you can revisit. |
-| **Learning from previous applicants** | Browse an application experience section by university, with posts across its graduate schools and programs. Cards show sources, years, and summaries; filter, add posts manually, or review search results before saving. |
-| **Preparing for faculty contact and entrance exams** | The Exam Roadmap (修考之路) gathers target laboratories. The faculty contact board preserves separate contact histories, while past papers and corresponding answers are organized by affiliation and year. |
-| **Turning plans into dates** | Manage materials and tasks separately, with reviewed imports and manual entries. Use the application overview, calendar, and timeline to organize upcoming work, with Excel and calendar exports. |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-universities-dark.jpg" />
+        <img src="docs/assets/showcase-universities-light.jpg" alt="JUAI University Spectrum and First-Year Cost Breakdown" width="100%" />
+      </picture>
+      <p align="center"><sub><strong>University &amp; Fee Spectrum</strong> · Built-in 819-university catalog with local emblems and segmented first-year cost bars</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-workbench-dark.jpg" />
+        <img src="docs/assets/showcase-workbench-light.jpg" alt="JUAI 7-Stage Application and Mail Workbench" width="100%" />
+      </picture>
+      <p align="center"><sub><strong>7-Stage Application &amp; Mail Workbench</strong> · Stage records, material checklists &amp; ZIP export, mail history, and unsent drafts</sub></p>
+    </td>
+  </tr>
+</table>
 
-**Find things even as your collection grows.** University, graduate school, program, laboratory, faculty, roadmap, and file lists support 12, 24, or 48 items per page. Search covers the full dataset. Use <code>⌘K</code> or <code>Ctrl+K</code> to jump directly to a record.
+---
 
-<details>
-<summary><strong>A glimpse of the interface · Light and dark welcome screens</strong></summary>
+## Human-in-the-Loop: Driven by You, Assisted by AI
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="design/screenshots/welcome-desktop-dark.png" />
-  <img src="design/screenshots/welcome-desktop-light.png" alt="JUAI welcome screen with light and dark modes" width="100%" />
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/juai-workflow-dark.svg" />
+    <img src="docs/assets/juai-workflow-light.svg" alt="JUAI Human-in-the-Loop Workflow" width="100%" />
+  </picture>
+</p>
 
-The interface supports desktop and mobile layouts. This preview shows the welcome screen; available features depend on the version you use.
+**You are the driver of every decision.** You set application targets, initiate extraction tasks, verify AI outputs against official documents, revise drafts, choose what enters your archive, and decide the next step:
 
-</details>
+> [!IMPORTANT] **AI organizes and cites; you verify, confirm, and send.**
+>
+> - **Official Sources First**: Eligibility rules, required documents, exam subjects, and deadlines retain source links and must always be checked against the university’s latest official guidelines. Unverified student demographics or dates remain explicitly marked as unconfirmed — never guessed or zeroed.
+> - **Non-Destructive Imports (`create_only`)**: Re-parsing pages or files never silently overwrites records you have already confirmed.
+> - **Zero Automatic Email Sending**: AI-assisted professor emails are saved strictly as unsent drafts within the target workspace for you to review, edit, and send yourself.
 
-## Usage
+---
 
-### Online edition · Continue across devices
+## Core Capabilities
 
-Open **[gotojuai.online](https://gotojuai.online)**, register, and verify your email to enter your personal workspace. The online edition includes sign-in, email-based password recovery, an individual data space, and file management. Your data is stored on the server, and the website is also accessible from a phone.
+| Workflow Area | How JUAI Helps |
+| :-- | :-- |
+| **819-University Catalog & 5-Tier Hierarchy** | Built-in catalog of 819 Japanese universities with local emblems (cleanly isolated from personal edits). Organize **University → Graduate School → Program → Laboratory → Faculty**, compare up to 4 schools side by side, and model first-year tuition & living budgets. |
+| **7-Stage Application & Mail Workbench** | Track every target lab across **Preparation → Faculty Contact → Interview → Informal Consent → Application Submission → Entrance Exam → Result & Enrollment**. Manage independent material checklists with one-click ZIP packaging, archive mail threads, and refine unsent drafts. |
+| **Source-Grounded Guideline Extraction** | Parse official URLs or uploaded documents with DeepSeek native OCR, Files, and official web search. Review extracted application windows, subjects, exemptions, and required documents item by item before adopting. |
+| **In-Workspace PDF Reader & Past Papers** | Organize guidelines, past exam papers, solutions, and research papers by school and year. Read PDFs inline with search, zoom, annotations, notes, and citation-backed Document AI Q&A. |
+| **Applicant Experience Archive** | Browse senior applicant reports by university across graduate schools and programs. Side-by-side cards surface years, sources, and key takeaways, with filtering, manual entry, and reviewed search imports. |
+| **Calendar, Global Jump & Stage Exports** | Synchronized overview, roadmap, 7-column calendar, and timeline; `⌘K` / `Ctrl+K` instant navigation and 12 / 24 / 48 pagination. Export universities and laboratories to **Excel** or browser-rendered **A4 PDF** (Overview / Stage / Detailed) with embedded CJK fonts — zero third-party upload. |
 
-Configure your own model API to use AI features. Public pages can be read by the server. For pages that require your everyday Chrome login session, download and pair the connector from the device page so that your authorized computer can read them.
+---
 
-> The connector has been verified on **macOS Apple Silicon with Chrome 144 or later**. Mobile browsers can access the workspace; collection using a logged-in browser requires the authorized computer to remain online. The Mac package is not notarized, so first launch may require manual approval in System Settings. Windows and Intel Mac connectors have not completed delivery validation.
+## Two Ways to Use JUAI
 
-### Local edition · Keep your data on your computer
+Choose between the **Online Cloud Edition** and the **Portable Local Edition** depending on your device workflow and data residency preference:
 
-Visit **[GitHub Releases](https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases)** and choose a portable ZIP for your platform. Local browser editions are available for Windows x64, macOS Apple Silicon, and macOS Intel; check each release's support notes.
+| Dimension | Online Cloud Edition (`gotojuai.online`) | Portable Local Edition (`GitHub Releases`) |
+| :-- | :-- | :-- |
+| **Best For** | Seamless multi-device access across desktop and mobile web | Keeping all files and databases strictly on your own computer |
+| **Data Storage** | Isolated personal space on MySQL 8.4; personal exports convert cleanly to portable SQLite | Local SQLite workspace in `~/Documents/JapanGradWorkspace`, decoupled from browser cache |
+| **Multi-Device** | Sign in from any desktop or phone browser | Optional temporary same-Wi-Fi LAN access while your computer is running |
+| **AI & Collection** | Bring Your Own API (BYOK); server fetches public pages, optional Chrome Connector for logged-in sessions | Bring Your Own API, plus local-only Codex / Agent integrations |
+| **Setup** | Open in browser, register, and verify email | Extract ZIP and double-click **JUAI** (bundled runtime; no Node.js or DB install needed) |
 
-1. Extract the package and double-click **JUAI**.
-2. The launcher starts the bundled data service and opens the workspace, preferring an existing Chrome installation.
-3. Add universities or laboratories, upload documents, and start organizing.
+> [!NOTE]
+>
+> - **Separate Editions (No Auto-Sync)**: The online platform and portable local edition operate independently and do not synchronize automatically.
+> - **Chrome Connector Notes**: Public pages can be fetched directly by the online server. Pages requiring your everyday Chrome login session use the paired desktop Connector (currently verified on **macOS Apple Silicon + Chrome 144+**; ad-hoc signed without Apple notarization, so first launch may require manual approval under _System Settings → Privacy & Security_; Windows and Intel Mac connectors have not completed delivery validation).
+> - **Portable Local Releases**: Download packages for Windows x64, macOS Apple Silicon, or macOS Intel from [GitHub Releases](https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases). See the Chinese [User Guide](local-server/USER_GUIDE.md) and [Local Release Notes](browser/RELEASE_NOTES.md) for backup and restoration details.
 
-No separate installation of Node.js, pnpm, Electron, or a database is required. The default data directory is <code>~/Documents/JapanGradWorkspace</code>, separate from browser caches and the application directory. Create backups under “Settings → Local workspace”; see the [user guide (Chinese)](local-server/USER_GUIDE.md) for restoration steps.
+---
 
-The local edition can temporarily enable phone access over the same Wi-Fi network. This and the online edition are separate ways to use JUAI; **they do not synchronize automatically**.
+## AI & Source Boundaries
 
-| | Online edition | Local browser edition |
-| --- | --- | --- |
-| Data location | Personal space on the server | Workspace on your computer |
-| Access across devices | Sign in to the website | Optionally enable LAN access while the computer is running |
-| AI integration | Your own API; Chrome connector support | Your own API and locally available Codex / Agent integrations |
-| Everyday use | A browser; a connector for logged-in page collection | Double-click the launcher and use the bundled runtime |
+- **Connected Evidence Chain**: Official search, page fetching, PDF reading, and draft review work together; search snippets are treated strictly as discovery leads rather than direct field values.
+- **Scanned PDF Caveats**: Scanned guidelines rely on OCR / vision models and may contain character recognition errors. Always verify subject tables, score validity windows, and exemption rules against the original PDF.
+- **Provider Validation**: DeepSeek official web search, OCR, and file APIs are verified with live calls. OpenAI native web search is covered by contract tests (live availability depends on account tier and model support).
+- **Strict Privilege Isolation**: On-device Codex, STDIO MCP, and local CLI integrations exist only in the local edition and are never exposed as arbitrary execution endpoints on the public cloud server.
 
-The online edition and local packages have separate versions. Repository source code may contain features newer than the published local ZIPs. See the [v1.3 local release notes (Chinese)](browser/RELEASE_NOTES.md).
+---
 
-## Your own entrance exam roadmap
+## Running from Source
 
-1. **Choose targets:** Organize universities, graduate schools, and programs, then record laboratories and faculty members of interest.
-2. **Read the sources:** Analyze websites and application guidelines, reviewing materials, subjects, eligibility, and dates item by item.
-3. **Keep your documents:** Archive files by year and retain your notes on past exams and research papers.
-4. **Plan the next step:** Add laboratories to the roadmap, manage correspondence, prepare materials, and schedule tasks with deadlines.
-5. **Compare and reflect:** Compare research directions, exam schedules, and budgets. Export Excel or calendar files and adjust your choices as you learn more.
+Requires **Node.js 24** and the workspace-pinned **pnpm** version:
 
-## AI and source handling
-
-- Official search, page reading, PDF reading, and draft review form a connected workflow. Search snippets are not used directly as evidence for saved fields.
-- When adding lower-level records, analysis links to existing parent records first. Updates stay within the selected entity's scope; laboratory imports can optionally include identified faculty members in charge.
-- Scanned documents require OCR or image recognition and may contain recognition errors. Check course tables, exemption conditions, and dates against the originals.
-- DeepSeek's official search has been verified with real calls. OpenAI native search integration has contract tests, but has not completed acceptance testing with a real OpenAI key. Availability depends on the model, account, and provider.
-- AI configuration and permissions differ between the online and local editions. Local Codex, STDIO MCP, and other on-device capabilities are not exposed as arbitrary execution endpoints on the public server.
-
-## Running from source
-
-Use **Node.js 24** and the **pnpm** version specified by the project.
-
-~~~sh
+```sh
 git clone https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector.git
 cd JUAI-Japanese-University-Admission-Inspector
 pnpm install
 pnpm setup:japangrad-server
-~~~
+```
 
-For development, use two terminals:
+Start development in two terminals:
 
-~~~sh
-# Terminal 1: local data service
+```sh
+# Terminal 1: local data & extraction server
 pnpm dev:japangrad
 
-# Terminal 2: frontend
+# Terminal 2: Vite frontend dev server
 pnpm --filter @vben/web-antd dev --host 127.0.0.1 --port 5666
-~~~
+```
 
-Open <code>http://127.0.0.1:5666/japan-grad/overview</code>.
+Then open `http://127.0.0.1:5666/japan-grad/overview`.
 
-Build and run the local browser edition:
+Build and launch the standalone local browser edition:
 
-~~~sh
+```sh
 pnpm build:japangrad
 pnpm start:browser
-~~~
+```
 
-This public repository maintains the complete local product and shared business core. Accounts, administration, and deployment for the online platform are maintained in a separate server repository. Running this repository does not provide the online platform's account system.
+> This public repository contains the complete local product and shared core. Multi-tenant accounts, administration, and cloud deployment orchestration live in a separate private server repository pinning this core as a submodule.
 
 <details>
-<summary><strong>Project structure and further documentation</strong></summary>
+<summary><strong>Project Structure &amp; Further Documentation</strong></summary>
 
-~~~text
-apps/web-antd/       Vue interface, business pages, and brand assets
-browser/            Browser launcher, portable packages, and release checks
-local-server/       Local APIs, SQLite, files, and analysis services
-packages/           Shared components and framework capabilities
-internal/           Build, type, and code quality tooling
-docs/japangrad/     Product requirements and development records
-docs/assets/        README brand banner
-design/             Design records and interface previews
-LICENSES/           Third-party license notices
-~~~
+```text
+apps/web-antd/       Vue 3 frontend, Optical Workspace views, and public university catalog
+browser/            Portable browser launcher, packaging scripts, and release verification
+local-server/       Node.js local APIs, SQLite persistence, file storage, and AI extraction
+packages/           Shared UI primitives, icons, preferences, and workspace utilities
+internal/           Build configuration, TypeScript presets, and lint tooling
+docs/               Design guidelines, progress records, and README assets (docs/assets/)
+design/             UI evolution archive and design previews
+LICENSES/           Third-party open-source license notices
+```
 
-The following documents are in Chinese:
+Reference documents (in Chinese):
 
-- [User guide](local-server/USER_GUIDE.md)
-- [Development and data notes](apps/web-antd/src/views/japan-grad/README.md)
-- [Local browser release notes](browser/RELEASE_NOTES.md)
-- [Product requirements](docs/japangrad/PRD.md)
-- [Design records](design/REDESIGN.md)
+- [User & Backup Guide](local-server/USER_GUIDE.md)
+- [Module & Data Notes](apps/web-antd/src/views/japan-grad/README.md)
+- [Local Browser Release Notes](browser/RELEASE_NOTES.md)
+- [Product Requirements Archive](docs/japangrad/PRD.md)
+- [Redesign Notes](design/REDESIGN.md)
 
 </details>
 
-## Technology and open source
+---
 
-Vue 3 · TypeScript · Ant Design Vue · Vite · Node.js · SQLite.
+## Tech Stack & Open Source
 
-JUAI is built on [Vue Vben Admin](https://github.com/vbenjs/vue-vben-admin) and uses the [MIT License](LICENSE). Its shared framework and components build on that project; see [LICENSES/Vue-Vben-Admin.txt](LICENSES/Vue-Vben-Admin.txt) for third-party notices.
+- **Stack**: Vue 3 · TypeScript · Ant Design Vue · Vite · Node.js 24 · SQLite (Local Edition) / MySQL 8.4 (Online Platform).
+- **License**: Built upon [Vue Vben Admin](https://github.com/vbenjs/vue-vben-admin) and released under the [MIT License](LICENSE). Third-party notices for the shared framework are preserved in [LICENSES/Vue-Vben-Admin.txt](LICENSES/Vue-Vben-Admin.txt).
+- **Font Notice**: Client-side A4 PDF exports embed a static 400-weight TrueType instance derived from [Google Fonts Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) under the [SIL Open Font License 1.1](apps/web-antd/public/fonts/OFL.txt), loaded on demand and embedded in full (~6 MB+ per PDF) for reliable CJK rendering across PDF viewers.
 
-<p align="center"><strong>JUAI</strong><br />Bring each application closer to the research you want to pursue.</p>
-
-## Faculty and laboratory overview, stage-specific exports
-
-The dedicated faculty / laboratory view offers cards and compact rows for browsing universities, research areas, international student information, language requirements, and contact stages. The broader list includes all recorded laboratories; targets are those marked as places you want to apply to. More detailed filters for university, graduate school, contact stage, international student information, and language keywords are available in the Exam Roadmap. Unverified student composition remains unconfirmed; nationality is not inferred from names. Record sources and notes when editing a laboratory.
-
-University, laboratory overview, and target laboratory lists support Excel and PDF export. Choose overview, stage-specific, or detailed exports, using the primary faculty contact's stage or selecting a purpose manually: school research, correspondence, interviews, applications, or reviewing results. Custom-field Excel exports remain available. PDFs are generated in the browser with embedded Chinese and Japanese fonts and A4 pagination; export contents are not uploaded to third parties.
-
-The PDF font is a static TrueType font at weight 400, instantiated from the variable [Google Fonts Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) font. See its [OFL license](apps/web-antd/public/fonts/OFL.txt). It loads on demand and is embedded in full for reader compatibility, so exported PDFs may start at around 6 MB.
+<p align="center">
+  <br />
+  <strong>JUAI · Japan University Admission-Inspector</strong><br />
+  <sub>Bring every application closer to the research you truly want to pursue.</sub>
+</p>

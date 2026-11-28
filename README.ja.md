@@ -3,190 +3,215 @@
 </p>
 
 <p align="center">
-  <img src="apps/web-antd/public/juai-logo.png" alt="JUAI" width="190" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web-antd/public/juai-logo-dark.png" />
+    <img src="apps/web-antd/public/juai-logo.png" alt="JUAI" width="184" />
+  </picture>
 </p>
 
 <h1 align="center">JUAI · 募集要項を読み解き、自分に合う研究へ。</h1>
 
 <p align="center">
-  <strong>Japan University Admission-Inspector</strong><br />
-  そして、<strong>Japan University AI</strong>。<br />
-  日本の大学院への出願に向けて、情報を理解し、選択肢を整理し、次の行動を予定に落とし込む。
+  <strong>Japan University Admission-Inspector</strong> × <strong>Japan University AI</strong><br />
+  日本の大学院（修士・博士課程）出願に向けたモダンなオールインワン研究・受験ワークスペース。<br />
+  公式要項の出典確認、志望研究室の整理、教員との書信・出願書類・日程管理を一つの画面でつなぎます。
 </p>
 
 <p align="center">
-  <a href="https://gotojuai.online"><strong>オンライン版を開く</strong></a> ·
-  <a href="https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases">ローカル版をダウンロード</a> ·
-  <a href="#使い方">使い方</a> ·
-  <a href="#ソースコードから実行">開発者向け情報</a>
+  <a href="https://gotojuai.online"><strong>オンライン版を開く (gotojuai.online)</strong></a> ·
+  <a href="https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases"><strong>ローカル版をダウンロード</strong></a> ·
+  <a href="#インターフェース紹介">画面紹介</a> ·
+  <a href="#利用スタイル">利用方法</a> ·
+  <a href="#ソースコードから実行">開発環境</a>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-081d36?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Vue_3-TypeScript-435775?style=flat-square" alt="Vue 3 / TypeScript" />
-  <img src="https://img.shields.io/badge/Storage-SQLite-435775?style=flat-square" alt="SQLite" />
-  <img src="https://img.shields.io/badge/AI-Bring_Your_Own_API-d43b33?style=flat-square" alt="自分のモデルAPIを利用" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18181b?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Frontend-Vue_3_·_TypeScript-2563eb?style=flat-square" alt="Vue 3 / TypeScript" />
+  <img src="https://img.shields.io/badge/Storage-MySQL_8.4_·_SQLite-0284c7?style=flat-square" alt="MySQL 8.4 & SQLite" />
+  <img src="https://img.shields.io/badge/Catalog-819_Universities-3f3f46?style=flat-square" alt="819 Japanese Universities" />
+  <img src="https://img.shields.io/badge/AI-Bring_Your_Own_API-1d4ed8?style=flat-square" alt="Bring Your Own Model API" />
 </p>
 
-![JUAI：Japan University Admission-Inspector、そしてJapan University AI](docs/assets/juai-readme-hero.svg)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/juai-readme-hero-dark.svg" />
+    <img src="docs/assets/juai-readme-hero-light.svg" alt="JUAI — Japan University Admission-Inspector & Japan University AI" width="100%" />
+  </picture>
+</p>
+
+---
 
 ## 一つの名前に、二つの意味
 
-**J**apan **U**niversity **A**dmission-**I**nspector。大学の公式サイト、募集要項、メールに分散した出願情報を、出典とともに確認できるようにします。<br />
-**J**apan **U**niversity **AI**。AIが情報源の探索、資料の読解、要件の抽出を手伝い、利用者が内容を確認して判断します。
+- **Japan University Admission-Inspector**：大学公式サイト、募集要項PDF、過去問、教員とのメールに分散した出願情報を、**常に出典と紐づけて検証できる状態**に保ちます。
+- **Japan University AI**：公式情報源の探索、日本語・英語資料の読解、試験科目や日程の構造化抽出、連絡メールの下書きをAIが補助し、**最終的な確認と判断を人が担います**。
 
-JUAIは、日本の修士課程・博士課程を目指す学生のためのワークスペースです。最初に気になった大学から、具体的な研究室、教員、各回の出願まで。大学選び、資料、過去問、教員との連絡、出願書類、タスクを一か所にまとめます。
+最初に気になった大学から、具体的な研究科・専攻・研究室・指導教員・各入試日程まで、**819大学カタログ、7段階の出願ワークフロー、教員連絡ワークベンチ、PDF閲覧・注釈、カレンダー管理**を洗練された **Optical Workspace** に統合しています。
 
-## Human-in-the-loop：人がシステムを動かす
+---
 
-**システムの中心で、全体を動かすのは利用者です。** 目標の設定、タスクの開始、出典とAIの出力の確認、内容の修正、保存する情報の選択、次の行動の決定を、人が担います。AIは検索、読解、抽出、整理を支援し、出願に関する判断や進捗の管理は利用者が行います。メールの草稿も利用者自身が確認して送信し、JUAIが自動送信することはありません。
+## インターフェース紹介
 
-**人が目標を決める → AIが情報を集めて整理する → 人が確認・修正する → 人が採用を確定する → 人が次の行動を決める。**
+新しい **Optical Workspace** では、煩雑な枠の積み重ねを排し、開閉可能なモダン左サイドバー（`[` ショートカット・モバイルドロワー対応）、下部フローティング・ガラスドック、ライト／ダーク両対応テーマを採用しています（GitHubの表示テーマに応じてスクリーンショットが自動で切り替わります）：
 
-> **AIは整理を手伝い、判断はあなたが行う。** 募集要件、必要書類、日程は、大学の最新の公式資料で確認してください。AIの草稿は、利用者が内容を確認して確定した後に記録へ保存されます。
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-overview-dark.jpg" />
+    <img src="docs/assets/showcase-overview-light.jpg" alt="JUAI 出願概要と全体トラジェクトリ" width="100%" />
+  </picture>
+  <br />
+  <sub><strong>出願総覧トラジェクトリ</strong> · 二重同心円SVG進捗リング、Horizon日程ルーラー、7段階の志望先パイプライン</sub>
+</p>
 
-## 「どこを受けるか」から「次に何をするか」まで
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-universities-dark.jpg" />
+        <img src="docs/assets/showcase-universities-light.jpg" alt="JUAI 大学一覧と初年度費用スペクトラム" width="100%" />
+      </picture>
+      <p align="center"><sub><strong>大学・初年度費用スペクトラム</strong> · 日本の819大学カタログと校章、入学金・授業料・生活費の内訳比較</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-workbench-dark.jpg" />
+        <img src="docs/assets/showcase-workbench-light.jpg" alt="JUAI 7段階出願ワークベンチと教員メール管理" width="100%" />
+      </picture>
+      <p align="center"><sub><strong>7段階出願・書信ワークベンチ</strong> · 段階別記録、出願書類チェック＆ZIP出力、往復メールと未送信下書き</sub></p>
+    </td>
+  </tr>
+</table>
 
-| 取り組んでいること | JUAIのサポート |
-| --- | --- |
-| **自分に合う研究分野を探す** | 大学 → 研究科 → 専攻 → 研究室 → 教員の順に情報を整理。研究分野の検索、志望先の登録、比較、費用や予算の記録に対応します。 |
-| **公式サイトと募集要項を読み解く** | URLやファイルから解析を開始し、出典と原本を保存。AIが抽出した書類、具体的な試験科目、日程、個別の要件を確認できます。公式ウェブ検索で情報源を追加探索できます。 |
-| **年度ごとのファイルを整理する** | 大学、研究科、専攻、年、種類でファイルを絞り込み、募集要項、過去問、解答、補足資料、論文を保存できます。 |
-| **読みながら知識を蓄積する** | ワークスペース内でPDFの閲覧、検索、拡大・縮小、注釈、ノートの記録ができます。文書AIへの質問で原文を探し、後から確認できる引用を残せます。 |
-| **先輩の受験体験を参考にする** | 大学別の受験体験記から、各研究科・専攻の投稿をまとめて閲覧。出典、年、概要をカードで確認し、絞り込み、手動追加、検索結果の確認・登録ができます。 |
-| **教員への連絡と入試を準備する** | 受験ロードマップ（修考之路）に志望研究室を集約。教員連絡ボードでは連絡履歴を分けて記録し、過去問コーナーでは所属と年ごとに問題・解答を整理できます。 |
-| **行動を日程に落とし込む** | 書類の準備とタスクを分けて管理し、確認付きインポートと手動追加に対応。出願状況の概要、カレンダー、タイムラインで予定を整理し、Excelやカレンダー形式で出力できます。 |
+---
 
-**情報が増えても、見つけやすく。** 大学、研究科、専攻、研究室、教員、受験ロードマップ、ファイル一覧は、1ページ12・24・48件の表示に対応。検索は全データが対象です。<code>⌘K</code>／<code>Ctrl+K</code>で、目的の記録にすばやく移動できます。
+## Human-in-the-Loop：人が主導し、AIが支える
 
-<details>
-<summary><strong>画面の紹介 · ウェルカム画面のライト／ダークモード</strong></summary>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/juai-workflow-dark.svg" />
+    <img src="docs/assets/juai-workflow-light.svg" alt="JUAI Human-in-the-Loop ワークフロー" width="100%" />
+  </picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="design/screenshots/welcome-desktop-dark.png" />
-  <img src="design/screenshots/welcome-desktop-light.png" alt="JUAIのウェルカム画面。ライト／ダークモードに対応" width="100%" />
-</picture>
+**システム全体を動かす中心は常に利用者自身です。** 目標設定、解析タスクの開始、原本との照合、内容の修正、採用の確定、そして次の行動の決定までを人がコントロールします：
 
-パソコンとスマートフォンの画面に対応しています。ここではウェルカム画面を紹介しています。利用できる機能は各バージョンをご確認ください。
+> [!IMPORTANT] **AIは整理と出典提示を行い、確定と送信はあなたが行います。**
+>
+> - **公式原本を最優先**：出願資格、提出書類、試験科目、締切日は出典とともに保持し、必ず大学最新の公式募集要項で最終確認してください。未確認の学生構成や日程は「未確認」のまま明示し、推測やゼロ埋めは行いません。
+> - **非破壊インポート（`create_only`）**：再解析を行っても、すでに確認・確定した既存レコードを無断で上書きすることはありません。
+> - **メール自動送信なし**：AIが補助した教員向けメール案はすべて「未送信の下書き」として保存され、利用者自身が確認・編集した上で送信します。
 
-</details>
+---
 
-## 使い方
+## 主な機能
 
-### オンライン版 · 複数の端末から続けられる
+| 受験・研究フェーズ | JUAIでできること |
+| :-- | :-- |
+| **819大学カタログと5階層管理** | 日本の819大学の公開カタログとローカル校章を内蔵（個人データとは分離）。**大学 → 研究科 → 専攻 → 研究室 → 教員** の階層で整理し、最大4校の並列比較や初年度費用・生活費の試算に対応。 |
+| **7段階の出願進行＆書信管理** | 志望研究室ごとに **資料準備 → 教員連絡 → 面談 → 内諾確認 → 出願提出 → 筆記・面接 → 結果・入学手続** の7段階を一元管理。書類の完了管理とZIP一括出力、メール履歴と未送信下書きを統合。 |
+| **公式サイト・募集要項の解析** | URLやファイルから解析を開始し、DeepSeekネイティブOCR・Files・公式Web検索に対応。出願期間、試験科目、免除条件、必要書類を構造化抽出し、項目ごとに確認して反映可能。 |
+| **内蔵PDFリーダーと過去問整理** | 大学・研究科・専攻・年度・種別ごとに募集要項、過去問、解答、論文をアーカイブ。ワークスペース内でPDF検索・拡大・注釈・ノート記録ができ、引用付きの文書AI質問応答にも対応。 |
+| **先輩の受験体験記アーカイブ** | 大学ごとの体験記ビューで複数研究科・専攻の合格体験や記録を横断表示。年度・出典・要約をカードで比較し、絞り込みや手動追加、検索候補の確認登録が可能。 |
+| **カレンダー連携と段階別出力** | 出願総覧、受験ロードマップ、7列月間カレンダー、タイムラインが同じ目標データと連動。`⌘K` / `Ctrl+K` クイックジャンプや12/24/48件ページネーションに加え、**Excel** およびブラウザ内生成の日中フォント埋め込み **A4 PDF**（概要版／段階別／詳細版）出力に対応。 |
 
-**[gotojuai.online](https://gotojuai.online)**で登録し、メールアドレスを認証すると、個人のワークスペースを利用できます。ログイン、メールによるパスワード再設定、利用者ごとに独立したデータ領域、ファイル管理に対応。資料はサーバーに保存され、スマートフォンからもウェブでアクセスできます。
+---
 
-AI機能には、自分のモデルAPIを設定します。公開ページはサーバーから取得できます。普段使っているChromeのログイン状態が必要なページは、デバイスページからコネクターをダウンロードしてペアリングし、許可したパソコンで取得します。
+## 利用スタイル
 
-> コネクターは、**macOS Apple SiliconとChrome 144以降**の組み合わせで動作確認済みです。スマートフォンでもウェブ画面は使えますが、ログイン状態を使う取得には、許可したパソコンがオンラインである必要があります。Mac用パッケージは未公証のため、初回起動時にシステム設定で手動の許可が必要になる場合があります。Windows／Intel Mac用コネクターは、提供に向けた検証が完了していません。
+用途やデータの保管ポリシーに合わせて、**オンライン版**と**ポータブルローカル版**の2通りから選べます：
 
-### ローカル版 · 資料を自分のパソコンに保存する
+| 比較項目 | オンライン版 (`gotojuai.online`) | ポータブルローカル版 (`GitHub Releases`) |
+| :-- | :-- | :-- |
+| **向いている用途** | PC・スマートフォンなど複数端末から継続して確認・整理したい場合 | すべての書類とデータベースを自分のPC内だけに保持したい場合 |
+| **データ保存先** | サーバー上の独立した個人領域（MySQL 8.4）。個人エクスポートからローカルSQLiteへ変換可能 | PC内の独立フォルダ `~/Documents/JapanGradWorkspace`（SQLite） |
+| **複数端末利用** | PC・スマホのブラウザからログインして利用 | PC起動中、必要に応じて同一Wi-Fi内のLANアクセスを一時開放可能 |
+| **AI・ページ取得** | 自分のAPIキーを設定（BYOK）。公開ページはサーバー取得、ログイン必須ページはChromeコネクター対応 | 自分のAPIキーに加え、ローカル環境のCodex／Agent連携に対応 |
+| **導入方法** | ブラウザでアカウント登録・メール認証後すぐ利用可能 | ZIPを展開して **JUAI** をダブルクリック（Node.jsやDBの別途導入不要） |
 
-**[GitHub Releases](https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases)**から、利用する環境のポータブルZIPを選んでください。Windows x64、macOS Apple Silicon、macOS Intel向けのローカルブラウザー版があります。対応状況は各リリースの説明をご確認ください。
+> [!NOTE]
+>
+> - **自動同期なし**：オンライン版とローカル版は独立した利用形態であり、両者間の自動クラウド同期はありません。
+> - **Chromeコネクターについて**：公開Webページはそのまま取得可能です。普段のChromeログイン状態が必要なページの取得には「デバイス」画面からデスクトップ用コネクターをペアリングします（現在 **macOS Apple Silicon + Chrome 144以降** で検証済み。未公証のad-hoc署名のため初回起動時は「システム設定 → プライバシーとセキュリティ」で手動許可が必要な場合があります。Windows／Intel Mac向けは提供検証未完了です）。
+> - **ローカル版の起動とバックアップ**：[GitHub Releases](https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector/releases) から Windows x64 / macOS Apple Silicon / macOS Intel 用ZIPを取得できます。バックアップ・復元手順は[利用ガイド（中国語）](local-server/USER_GUIDE.md)および[ローカル版リリースノート（中国語）](browser/RELEASE_NOTES.md)をご参照ください。
 
-1. ZIPを展開し、**JUAI**をダブルクリックします。
-2. ランチャーが同梱のデータサービスを起動し、インストール済みのChromeを優先してワークスペースを開きます。
-3. 大学や研究室を追加し、資料をアップロードして整理を始めます。
+---
 
-Node.js、pnpm、Electron、データベースを別途インストールする必要はありません。標準の保存先は<code>~/Documents/JapanGradWorkspace</code>で、ブラウザーのキャッシュやアプリ本体とは別に管理されます。「設定 → ローカルワークスペース」からバックアップでき、復元手順は[利用ガイド（中国語）](local-server/USER_GUIDE.md)に記載しています。
+## AIと情報源の取り扱い境界
 
-ローカル版では、同じWi-Fi内のスマートフォンからの一時的なアクセスを有効にできます。オンライン版とは別の利用方法で、**両者の自動同期機能はありません**。
+- **一貫した根拠チェーン**：公式検索、ページ取得、PDF読解、草稿確認を連続したフローとして扱い、検索スニペット単体を確定データの根拠にはしません。
+- **スキャンPDFの注意点**：スキャン資料はOCR／画像認識を用いるため誤認識が生じる場合があります。科目別表、スコア有効期限、免除条件は必ず原本PDFと照合してください。
+- **モデルの検証状況**：DeepSeekの公式Web検索・OCR・ファイルAPIは実呼び出しで検証済みです。OpenAIネイティブ検索は契約テストを備えています（実際の利用可否は契約プランやモデル対応に依存します）。
+- **公開環境とローカル権限の分離**：ローカルのCodexやSTDIO MCPなどの実行機能はローカル版限定であり、公開サーバー上で任意コマンド実行口として公開されることはありません。
 
-| | オンライン版 | ローカルブラウザー版 |
-| --- | --- | --- |
-| データの保存先 | サーバー上の個人領域 | 自分のパソコンのワークスペース |
-| 複数端末からの利用 | ウェブサイトにログイン | パソコンの起動中、必要に応じてLAN内アクセスを有効化 |
-| AI連携 | 自分のAPI、Chromeコネクター | 自分のAPI、ローカルで利用できるCodex／Agentなど |
-| 日常の起動 | ブラウザーで利用。ログイン状態を使う取得にはコネクターが必要 | ランチャーをダブルクリックし、同梱ランタイムで実行 |
-
-オンライン版とローカル配布パッケージは、別々にバージョン管理しています。リポジトリのソースコードには、公開済みのローカルZIPより新しい機能が含まれる場合があります。更新内容は[v1.3ローカル版リリースノート（中国語）](browser/RELEASE_NOTES.md)をご覧ください。
-
-## 自分の受験ロードマップを作る
-
-1. **志望先を決める：** 大学、研究科、専攻を整理し、気になる研究室と教員を記録する。
-2. **出典を読む：** 公式サイトと募集要項を解析し、必要書類、試験科目、応募条件、日程を一つずつ確認する。
-3. **資料を残す：** 年ごとにファイルを保存し、過去問や論文を読んだ記録を残す。
-4. **次の行動を決める：** 研究室をロードマップに追加し、教員への連絡、書類の準備、期限のあるタスクを進める。
-5. **比較して振り返る：** 研究分野、試験日程、予算を比較し、Excelやカレンダーに出力しながら志望先を見直す。
-
-## AIと情報の扱い
-
-- 公式検索、ウェブページの取得、PDFの読解、草稿の確認を、一続きの流れとして扱います。検索結果の要約を、そのまま記録項目の根拠にはしません。
-- 下位の情報を新規登録する際は、既存の上位レコードへの関連付けを優先します。更新範囲は対象の階層内とし、研究室のインポートでは、特定できた担当教員も任意で取り込めます。
-- スキャン資料にはOCRや画像認識が必要で、文字の誤認識が生じる場合があります。科目の別表、試験免除の条件、日程は原本と照合してください。
-- DeepSeekの公式検索は、実際のAPI呼び出しで検証済みです。OpenAIネイティブ検索の連携には契約テストがありますが、実際のOpenAIキーを使った受け入れ検証は未実施です。利用可否は、モデル、アカウント、提供元の対応状況によります。
-- オンライン版とローカル版では、AI設定と権限が異なります。ローカルのCodexやSTDIO MCPなどを、公開サーバー上の任意実行機能として提供することはありません。
+---
 
 ## ソースコードから実行
 
-**Node.js 24**と、プロジェクト指定バージョンの**pnpm**を使用します。
+**Node.js 24** とプロジェクト指定バージョンの **pnpm** が必要です：
 
-~~~sh
+```sh
 git clone https://github.com/Aka1H1gash1/JUAI-Japanese-University-Admission-Inspector.git
 cd JUAI-Japanese-University-Admission-Inspector
 pnpm install
 pnpm setup:japangrad-server
-~~~
+```
 
-開発時は、二つのターミナルを使用します。
+2つのターミナルで開発サーバーを起動します：
 
-~~~sh
-# ターミナル1：ローカルデータサービス
+```sh
+# ターミナル 1：ローカルデータ・解析サービス
 pnpm dev:japangrad
 
-# ターミナル2：フロントエンド
+# ターミナル 2：フロントエンド開発サーバー
 pnpm --filter @vben/web-antd dev --host 127.0.0.1 --port 5666
-~~~
+```
 
-<code>http://127.0.0.1:5666/japan-grad/overview</code>を開きます。
+ブラウザで `http://127.0.0.1:5666/japan-grad/overview` を開きます。
 
 ローカルブラウザー版をビルドして起動する場合：
 
-~~~sh
+```sh
 pnpm build:japangrad
 pnpm start:browser
-~~~
+```
 
-この公開リポジトリでは、ローカル版の製品全体と共通の業務コアを管理しています。オンライン版のアカウント、管理者機能、デプロイ部分は、別のサーバーリポジトリで管理しています。このリポジトリを起動しても、オンライン版のアカウントシステムは含まれません。
+> この公開リポジトリはローカル製品全体および共通業務コアを管理しています。オンライン版のマルチテナント認証・管理画面・本番デプロイ構成は独立したプライベートサーバーリポジトリで管理されています。
 
 <details>
-<summary><strong>プロジェクト構成と関連ドキュメント</strong></summary>
+<summary><strong>ディレクトリ構成と関連ドキュメント</strong></summary>
 
-~~~text
-apps/web-antd/       Vueの画面、業務ページ、ブランド素材
-browser/            ブラウザー用ランチャー、配布パッケージ、リリース検証
-local-server/       ローカルAPI、SQLite、ファイル、解析サービス
-packages/           共通コンポーネントとフレームワーク機能
-internal/           ビルド、型、コード品質のツール
-docs/japangrad/     製品要件と開発記録
-docs/assets/        README用ブランドバナー
-design/             デザイン記録と画面プレビュー
-LICENSES/           サードパーティーのライセンス表記
-~~~
+```text
+apps/web-antd/       Vue 3 フロントエンド、Optical Workspace 各画面、大学カタログ素材
+browser/            ポータブルブラウザー版ランチャー、パッケージング、リリース検証
+local-server/       Node.js ローカルAPI、SQLite永続化、ファイル管理、AI解析サービス
+packages/           共通UIコンポーネント、アイコン、テーマ設定、ユーティリティ
+internal/           ビルド設定、TypeScript設定、コード品質ツール
+docs/               設計ガイドライン、開発記録、README用ビジュアル素材 (docs/assets/)
+design/             UIデザインの変遷とプレビュー記録
+LICENSES/           サードパーティーのオープンソースライセンス表記
+```
 
-以下のドキュメントは中国語です。
+関連ドキュメント（中国語）：
 
-- [利用ガイド](local-server/USER_GUIDE.md)
-- [開発とデータに関する説明](apps/web-antd/src/views/japan-grad/README.md)
+- [利用・バックアップガイド](local-server/USER_GUIDE.md)
+- [業務モジュール・データ設計メモ](apps/web-antd/src/views/japan-grad/README.md)
 - [ローカルブラウザー版リリースノート](browser/RELEASE_NOTES.md)
-- [製品要件](docs/japangrad/PRD.md)
-- [デザイン記録](design/REDESIGN.md)
+- [初期要件定義アーカイブ](docs/japangrad/PRD.md)
+- [UIリデザイン記録](design/REDESIGN.md)
 
 </details>
 
-## 技術とオープンソース
+---
 
-Vue 3 · TypeScript · Ant Design Vue · Vite · Node.js · SQLite。
+## 技術スタックとオープンソース
 
-[Vue Vben Admin](https://github.com/vbenjs/vue-vben-admin)を基盤に開発し、[MIT License](LICENSE)を採用しています。共通フレームワークとコンポーネントは同プロジェクトの実装を利用しています。サードパーティーに関する表記は[LICENSES/Vue-Vben-Admin.txt](LICENSES/Vue-Vben-Admin.txt)をご覧ください。
+- **技術スタック**：Vue 3 · TypeScript · Ant Design Vue · Vite · Node.js 24 · SQLite（ローカル版）／ MySQL 8.4（オンライン基盤）。
+- **ライセンス**：[Vue Vben Admin](https://github.com/vbenjs/vue-vben-admin) を基盤として開発し、[MIT License](LICENSE) のもとで公開しています。フレームワーク基盤に関する第三者ライセンス表記は [LICENSES/Vue-Vben-Admin.txt](LICENSES/Vue-Vben-Admin.txt) をご覧ください。
+- **フォント表記**：ブラウザ内PDF出力機能では、[Google Fonts Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) の可変フォントから生成したウェイト400の静的TrueTypeフォント（[SIL Open Font License 1.1](apps/web-antd/public/fonts/OFL.txt)）をオンデマンドで読み込み、閲覧環境間の互換性のためサブセット化せず埋め込みます（出力PDFは約6 MB〜となります）。
 
-<p align="center"><strong>JUAI</strong><br />一つひとつの出願を、取り組みたい研究に近づける。</p>
-
-## 教員・研究室の一覧と、準備段階に応じたエクスポート
-
-独立した「教員／研究室」画面では、カード表示とコンパクトな行表示で、大学、研究分野、留学生の状況、語学要件、連絡段階を確認できます。候補一覧には登録済みの研究室すべてが含まれ、志望先は「受験したい」とマークした研究室です。大学、研究科、連絡段階、留学生の状況、語学キーワードによる詳細な絞り込みは、受験ロードマップで行えます。学生構成が未確認の場合は、その状態を維持し、名前から国籍を推定しません。研究室の編集画面で、出典と補足を記録できます。
-
-大学一覧、研究室の概要一覧、志望研究室は、ExcelとPDFで出力できます。概要版、準備段階別、詳細版から選び、主に連絡している教員の段階を参考にするほか、大学選び、教員への連絡、面接、出願、結果の振り返りなど、用途を手動で選択できます。項目を選ぶ従来のExcel出力も利用できます。PDFはブラウザー内で生成し、中国語・日本語フォントの埋め込みとA4のページ分割に対応しています。出力内容を第三者にアップロードしません。
-
-PDF用フォントは、[Google Fonts Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)の可変フォントから、ウェイト400の静的TrueTypeを生成したものです。[OFLライセンス](apps/web-antd/public/fonts/OFL.txt)をご覧ください。必要なときに読み込み、PDFリーダーとの互換性のためフォント全体を埋め込むので、PDFの容量は約6MBからになる場合があります。
+<p align="center">
+  <br />
+  <strong>JUAI · Japan University Admission-Inspector</strong><br />
+  <sub>一つひとつの出願を、本当に取り組みたい研究へ近づける。</sub>
+</p>
