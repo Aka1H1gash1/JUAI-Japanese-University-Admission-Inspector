@@ -6,6 +6,7 @@ import { App, Button, Checkbox, Input, Modal, Select } from 'ant-design-vue';
 import { useExplorerStore } from '../explorer';
 import { geographySearchTerms } from '../japan-geography';
 import { labContext } from '../lab-targets';
+import { jsonOptions, localApi } from '../local-api';
 import { vAccessibleSelect } from '../select-accessibility';
 import ExplorerIcon from './explorer-icon.vue';
 
@@ -106,12 +107,21 @@ async function add() {
   if (saving.value || selected.value.length === 0) return;
   saving.value = true;
   feedback.value = '';
+  const pickedIds = [...selected.value];
   try {
-    const count = await store.addJourneyLabs([...selected.value]);
+    const count = await store.addJourneyLabs(pickedIds);
+    await Promise.allSettled(
+      pickedIds.map((id) =>
+        localApi(`/applications/labs/${id}`, jsonOptions('POST', {})),
+      ),
+    );
+    window.dispatchEvent(new Event('juai:application-change'));
     open.value = false;
     emit('added', count);
     message.success(
-      count ? `已将 ${count} 个研究室加入修考之路` : '所选研究室已在修考之路中',
+      count
+        ? `已将 ${count} 个研究室加入修考之路并同步总览`
+        : '所选研究室已在修考之路中',
     );
   } catch (error) {
     feedback.value =
@@ -119,6 +129,10 @@ async function add() {
   } finally {
     saving.value = false;
   }
+}
+function openQuickWizard() {
+  open.value = false;
+  window.dispatchEvent(new CustomEvent('juai:open-quick-target'));
 }
 </script>
 
@@ -208,13 +222,9 @@ async function add() {
             : '这里只能从已整理的研究室里挑选。先在大学清单里建立大学、研究科、专攻和研究室。'
         }}
       </p>
-      <RouterLink
-        v-if="!targets.length"
-        to="/japan-grad/universities"
-        @click="open = false"
-      >
-        前往大学清单建立研究室 →
-      </RouterLink>
+      <Button v-if="!targets.length" type="primary" @click="openQuickWizard">
+        <ExplorerIcon name="plus" />一步新建目标研究室（819校检索）
+      </Button>
       <Button
         v-if="targets.length"
         @click="

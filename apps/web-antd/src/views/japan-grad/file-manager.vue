@@ -44,6 +44,17 @@ const files = ref<StoredDocument[]>([]);
 const storage = ref<StorageQuota>();
 const personalUpload = ref(false);
 const uploadBusy = ref(false);
+const quickAnalyzeMajorId = ref<string>();
+const allMajorsWithSchool = computed(() =>
+  store.majors.map((m) => {
+    const s = store.schools.find((item) => item.id === m.schoolId);
+    const u = store.universities.find((item) => item.id === s?.universityId);
+    return {
+      value: m.id,
+      label: [u?.name, s?.name, m.name].filter(Boolean).join(' / '),
+    };
+  }),
+);
 const { modal, message } = App.useApp();
 async function removeFile(file: StoredDocument) {
   try {
@@ -229,6 +240,46 @@ const { page, pageSize, total, paged } = usePagination(rows, [
     <p v-if="loadError" class="form-error" role="alert">
       {{ loadError }} <Button size="small" @click="load">重试</Button>
     </p>
+    <div
+      v-if="!guidelinesOnly"
+      style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        margin-bottom: 16px;
+        font-size: 12.5px;
+        background: var(--jg-surface);
+        border: 1px solid var(--jg-line);
+        border-radius: 12px;
+      "
+    >
+      <span style="color: var(--jg-secondary)">
+        <strong>智能导入分流：</strong>有官网链接去
+        <RouterLink to="/japan-grad/collection">网址解析 ↗</RouterLink>；有募集要项 PDF 可直接进入专攻提取批次与材料：
+      </span>
+      <div
+        v-if="allMajorsWithSchool.length > 0"
+        style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"
+      >
+        <Select
+          v-accessible-select
+          v-model:value="quickAnalyzeMajorId"
+          placeholder="选择目标专攻…"
+          aria-label="选择要解析募集要项的专攻"
+          style="min-width: 220px"
+          :options="allMajorsWithSchool"
+        />
+        <RouterLink
+          v-if="quickAnalyzeMajorId"
+          :to="`/japan-grad/analysis/${quickAnalyzeMajorId}`"
+        >
+          进入要项 AI 解析 →
+        </RouterLink>
+      </div>
+    </div>
     <div class="file-toolbar">
       <div
         v-if="!guidelinesOnly"
@@ -386,6 +437,12 @@ const { page, pageSize, total, paged } = usePagination(rows, [
           }}</time><span v-else>时间未记录</span>
         </div>
         <div class="file-actions">
+          <RouterLink
+            v-if="row.major"
+            :to="`/japan-grad/analysis/${row.major.id}`"
+          >
+            要项解析
+          </RouterLink>
           <a
             :href="fileUrl(row.file.id)"
             download

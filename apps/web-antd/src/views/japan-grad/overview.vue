@@ -4,7 +4,7 @@ import type { ApplicationTask } from './application-planning';
 import type { LabTarget } from './lab-targets';
 import type { InformationGap } from './overview-data';
 
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useNow, useStorage } from '@vueuse/core';
@@ -34,6 +34,7 @@ import OverviewCalendar from './components/overview-calendar.vue';
 import UniversityLogo from './components/university-logo.vue';
 import { useExplorerStore } from './explorer';
 import { labContext, labPath } from './lab-targets';
+import { localApi } from './local-api';
 import { actionDay, informationGaps } from './overview-data';
 import { APPLICATION_STAGES, applicationStage } from './overview-progress';
 import { filterInformationGaps, REMINDER_OPTIONS } from './overview-reminders';
@@ -115,6 +116,39 @@ const progressByLab = computed(
     ),
 );
 const pendingTasks = ref(new Set<string>());
+const appSummaries = ref<
+  {
+    id: string;
+    lab_id: string;
+    materials: { id: string; title: string; complete: boolean }[];
+  }[]
+>([]);
+onMounted(async () => {
+  try {
+    appSummaries.value = await localApi('/applications/summary');
+  } catch {
+    /* Optional workflow summary enrichment */
+  }
+});
+const pendingWorkflowMaterials = computed(() =>
+  appSummaries.value.flatMap((row) => {
+    const target = targets.value.find((t) => t.lab.id === row.lab_id);
+    if (!target) return [];
+    return row.materials
+      .filter((m) => !m.complete)
+      .map((m) => ({
+        id: `${row.id}/${m.id}`,
+        targetId: row.id,
+        labId: row.lab_id,
+        title: m.title,
+        universityName: target.university.name,
+        labName: target.lab.name,
+      }));
+  }),
+);
+function openQuickTarget() {
+  window.dispatchEvent(new CustomEvent('juai:open-quick-target'));
+}
 const editorOpen = ref(false);
 const createUniversityOpen = ref(false);
 const pickerOpen = ref(false);
@@ -245,10 +279,15 @@ function fillGap(gap: InformationGap) {
           日历与待办 →
         </RouterLink>
       </div>
-      <Button @click="pickerOpen = true">
-        <ExplorerIcon name="heart" />想考研究室
-        <span>{{ targets.length }}</span>
-      </Button>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <Button type="primary" @click="openQuickTarget">
+          <ExplorerIcon name="plus" />一步添加目标
+        </Button>
+        <Button @click="pickerOpen = true">
+          <ExplorerIcon name="heart" />想考研究室
+          <span>{{ targets.length }}</span>
+        </Button>
+      </div>
     </header>
     <div class="overview-grid">
       <OverviewCalendar
@@ -344,6 +383,40 @@ function fillGap(gap: InformationGap) {
               选择想考研究室
               <ExplorerIcon name="plus" />
             </button>
+          </div>
+          <div
+            v-if="pendingWorkflowMaterials.length > 0"
+            style="
+              padding-top: 14px;
+              margin-top: 14px;
+              border-top: 1px solid var(--jg-line);
+            "
+          >
+            <p
+              style="
+                margin: 0 0 8px;
+                font-size: 12px;
+                font-weight: 650;
+                color: var(--jg-secondary);
+              "
+            >
+              申请工作台待准备材料（{{ pendingWorkflowMaterials.length }}）
+            </p>
+            <div class="overview-task-list">
+              <div
+                v-for="item in pendingWorkflowMaterials.slice(0, 8)"
+                :key="item.id"
+                class="overview-task"
+              >
+                <RouterLink
+                  :to="`/japan-grad/applications/labs/${item.labId}?target=${item.targetId}`"
+                >
+                  <strong>{{ item.title }}</strong>
+                  <span>{{ item.universityName }} · {{ item.labName }}</span>
+                  <small>点击进入工作台上传/勾选完成 →</small>
+                </RouterLink>
+              </div>
+            </div>
           </div>
         </div>
       </section>

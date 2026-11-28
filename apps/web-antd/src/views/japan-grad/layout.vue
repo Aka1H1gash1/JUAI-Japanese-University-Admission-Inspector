@@ -24,6 +24,7 @@ import BrandMark from './components/brand-mark.vue';
 import ExplorerIcon from './components/explorer-icon.vue';
 import JgLoader from './components/jg-loader.vue';
 import QuickJump from './components/quick-jump.vue';
+import QuickTargetDrawer from './components/quick-target-drawer.vue';
 import WorkspaceNavigation from './components/workspace-navigation.vue';
 import { useExplorerStore } from './explorer';
 import { antdThemeConfig, cssVariables, DARK, LIGHT } from './palette';
@@ -91,7 +92,11 @@ watch(
 const store = useExplorerStore();
 void store.load();
 const jumpOpen = ref(false);
+const quickTargetOpen = ref(false);
 const userMenuOpen = ref(false);
+useEventListener(window, 'juai:open-quick-target', () => {
+  quickTargetOpen.value = true;
+});
 const jumpKey = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
 
 const sidebarCollapsed = useStorage('japangrad-sidebar-collapsed', false);
@@ -634,6 +639,13 @@ onUnmounted(() => {
 
               <div class="jg-ribbon-actions">
                 <button
+                  type="button"
+                  class="jg-motion-toggle"
+                  @click="quickTargetOpen = true"
+                >
+                  + 快速添加目标
+                </button>
+                <button
                   v-if="preferredMotion !== 'reduce'"
                   type="button"
                   class="jg-motion-toggle"
@@ -751,6 +763,7 @@ onUnmounted(() => {
             </div>
           </div>
         </Drawer>
+        <QuickTargetDrawer v-model:open="quickTargetOpen" />
       </div>
     </App>
     <QuickJump v-model:open="jumpOpen" />

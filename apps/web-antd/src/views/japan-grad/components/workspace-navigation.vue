@@ -43,7 +43,8 @@ const workflowGroup = computed(() => [
     icon: 'notebook',
     count: wantedCount.value > 0 ? wantedCount.value : undefined,
     active:
-      route.path === '/japan-grad/journey' ||
+      (route.path === '/japan-grad/journey' &&
+        route.query.view !== 'questions') ||
       route.path.startsWith('/japan-grad/applications/'),
   },
   {
@@ -70,6 +71,14 @@ const directoryGroup = computed(() => [
     icon: 'book',
     count: undefined,
     active: route.path === '/japan-grad/labs',
+  },
+  {
+    to: '/japan-grad/journey?view=questions',
+    label: '历年过去问',
+    icon: 'notebook',
+    count: undefined,
+    active:
+      route.path === '/japan-grad/journey' && route.query.view === 'questions',
   },
   {
     to: '/japan-grad/experiences',

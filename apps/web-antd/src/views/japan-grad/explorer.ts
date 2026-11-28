@@ -163,6 +163,34 @@ export interface Professor {
 
 export type EditorFields = Record<string, string>;
 
+export interface QuickCreateLabInput {
+  universityId?: string;
+  catalogUniversity?: {
+    address?: string;
+    category: string;
+    id: string;
+    japaneseName: string;
+    name: string;
+    prefecture: string;
+    region: string;
+    schoolCode: string;
+    website: string;
+  };
+  universityName?: string;
+  universityCategory?: string;
+  schoolId?: string;
+  schoolName?: string;
+  majorId?: string;
+  majorName?: string;
+  labName: string;
+  research?: string;
+  website?: string;
+  professorName?: string;
+  professorTitle?: string;
+  professorEmail?: string;
+  wantApply?: boolean;
+}
+
 interface ExplorerData {
   version: 2;
   labs?: ResearchLab[];
@@ -1271,6 +1299,167 @@ export const useExplorerStore = defineStore('japangrad-explorer', () => {
       return records.length;
     });
   }
+  function quickCreateLabTarget(input: QuickCreateLabInput) {
+    return mutate(() => {
+      let universityId = input.universityId || '';
+      if (!universityId) {
+        const cat = input.catalogUniversity;
+        const name = (cat?.name || input.universityName || '').trim();
+        if (!name) throw new Error('请填写大学名称。');
+        const existing = universities.value.find(
+          (u) =>
+            (cat?.id && u.catalogId === cat.id) ||
+            u.name === name ||
+            (cat?.japaneseName && u.japaneseName === cat.japaneseName),
+        );
+        if (existing) {
+          universityId = existing.id;
+        } else {
+          universityId = crypto.randomUUID();
+          const category = normalizeUniversityCategory(
+            cat?.category || input.universityCategory || '国立',
+          );
+          const fees = universityFees({ category });
+          universities.value.push({
+            id: universityId,
+            catalogId: cat?.id || '',
+            schoolCode: cat?.schoolCode || '',
+            name,
+            japaneseName: cat?.japaneseName || '',
+            location: cat?.address || '',
+            category,
+            region: cat?.region || '',
+            prefecture: cat?.prefecture || '',
+            qsRank: '',
+            qsYear: '',
+            japanRank: '',
+            japanRankYear: '',
+            japanRankSource: '',
+            ...fees,
+            feeNotes: '',
+            monthlyRent: '',
+            monthlyLivingExpenses: '',
+            dormitoryStatus: 'unknown',
+            dormitoryNotes: '',
+            dormitoryWebsite: '',
+            logoId: '',
+            website: cat?.website ? (websiteUrl(cat.website) ?? '') : '',
+            notes: '',
+          });
+        }
+      } else if (!universities.value.some((u) => u.id === universityId)) {
+        throw new Error('所选大学已不存在，请重新选择。');
+      }
+
+      let schoolId = input.schoolId || '';
+      if (!schoolId) {
+        const sName = (input.schoolName || '').trim();
+        if (!sName) throw new Error('请填写研究科名称。');
+        const existingSchool = schools.value.find(
+          (s) => s.universityId === universityId && s.name === sName,
+        );
+        if (existingSchool) {
+          schoolId = existingSchool.id;
+        } else {
+          schoolId = crypto.randomUUID();
+          schools.value.push({
+            id: schoolId,
+            universityId,
+            name: sName,
+            japaneseName: '',
+            research: '',
+            website: '',
+            notes: '',
+          });
+        }
+      } else if (!schools.value.some((s) => s.id === schoolId)) {
+        throw new Error('所选研究科已不存在，请重新选择。');
+      }
+
+      let majorId = input.majorId || '';
+      if (!majorId) {
+        const mName = (input.majorName || '').trim();
+        if (!mName) throw new Error('请填写专攻名称。');
+        const existingMajor = majors.value.find(
+          (m) => m.schoolId === schoolId && m.name === mName,
+        );
+        if (existingMajor) {
+          majorId = existingMajor.id;
+        } else {
+          majorId = crypto.randomUUID();
+          majors.value.push({
+            id: majorId,
+            schoolId,
+            name: mName,
+            japaneseName: '',
+            research: '',
+            website: '',
+            notes: '',
+            examHistory: [],
+            applicationStart: '',
+            applicationEnd: '',
+            applicationMaterials: '',
+            languageRequirements: '',
+          });
+        }
+      } else if (!majors.value.some((m) => m.id === majorId)) {
+        throw new Error('所选专攻已不存在，请重新选择。');
+      }
+
+      const lName = input.labName.trim();
+      if (!lName) throw new Error('请填写研究室名称。');
+      const labWebsite = (input.website || '').trim()
+        ? (websiteUrl((input.website || '').trim()) ?? '')
+        : '';
+      const labId = crypto.randomUUID();
+      let professorId = '';
+
+      const pName = (input.professorName || '').trim();
+      if (pName) {
+        professorId = crypto.randomUUID();
+        professors.value.push({
+          id: professorId,
+          majorId,
+          labId,
+          name: pName,
+          japaneseName: '',
+          title: (input.professorTitle || '教授').trim(),
+          research: (input.research || '').trim(),
+          laboratory: lName,
+          email: (input.professorEmail || '').trim(),
+          personalWebsite: '',
+          laboratoryWebsite: labWebsite,
+          notes: '',
+          favorite: Boolean(input.wantApply),
+          contactHistory: [],
+          contact: normalizedContact(),
+        });
+      }
+
+      labs.value.push({
+        id: labId,
+        majorId,
+        name: lName,
+        japaneseName: '',
+        research: (input.research || '').trim(),
+        website: labWebsite,
+        notes: '',
+        examNotes: '',
+        applicationNotes: '',
+        languageRequirements: '',
+        foreignStudentStatus: 'unknown',
+        foreignStudentSource: '',
+        foreignStudentNotes: '',
+        wantApply: input.wantApply ?? true,
+        mainProfessorId: professorId,
+        tasks: [],
+        timeline: emptyTimeline(),
+      });
+
+      return { universityId, schoolId, majorId, labId, professorId };
+    });
+  }
+
   return {
     universities,
     labs,
@@ -1280,6 +1469,7 @@ export const useExplorerStore = defineStore('japangrad-explorer', () => {
     schoolLabs,
     toggleWantApply,
     addJourneyLabs,
+    quickCreateLabTarget,
     saveProfessorContact,
     updateContactExperience,
     createContactExperience,

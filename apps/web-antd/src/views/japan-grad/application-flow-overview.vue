@@ -6,6 +6,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { buildPlannerEvents } from './application-calendar';
 import { agendaGroups, FLOW_STAGES } from './application-flow-model';
 import ExplorerIcon from './components/explorer-icon.vue';
+import InlineAiSetup from './components/inline-ai-setup.vue';
 import UniversityLogo from './components/university-logo.vue';
 import { useExplorerStore } from './explorer';
 import { labContext } from './lab-targets';
@@ -33,6 +34,11 @@ const errorMessage = ref('');
 const loading = ref(true);
 const batches = ref<Record<string, AdmissionBatch>>({});
 const ringReady = ref(false);
+const showInlineAi = ref(false);
+
+function openQuickTarget() {
+  window.dispatchEvent(new CustomEvent('juai:open-quick-target'));
+}
 
 const overviewRef = ref<HTMLElement>();
 let parFrame = 0;
@@ -69,8 +75,8 @@ const targets = computed(() =>
     }),
 );
 
-const items = computed(() =>
-  rows.value.flatMap((row) => {
+const items = computed(() => {
+  const persisted = rows.value.flatMap((row) => {
     const target = targets.value.find((t) => t.lab.id === row.lab_id);
     if (!target) return [];
     const stageIndex = FLOW_STAGES.findIndex(
@@ -79,6 +85,7 @@ const items = computed(() =>
     return [
       {
         ...row,
+        uninitialized: false,
         target,
         batch: row.batch_id ? batches.value[row.batch_id] : undefined,
         pending: row.materials.filter((m) => !m.complete),
@@ -88,8 +95,25 @@ const items = computed(() =>
           '申请阶段未设置',
       },
     ];
-  }),
-);
+  });
+  const persistedLabIds = new Set(persisted.map((item) => item.lab_id));
+  const pendingTargets = targets.value
+    .filter((t) => !persistedLabIds.has(t.lab.id))
+    .map((target) => ({
+      id: `pending-${target.lab.id}`,
+      lab_id: target.lab.id,
+      batch_id: null,
+      workflow: { currentStage: null },
+      materials: [] as Summary['materials'],
+      uninitialized: true,
+      target,
+      batch: undefined,
+      pending: [] as Summary['materials'],
+      stageIndex: -1,
+      stage: '申请阶段未设置',
+    }));
+  return [...persisted, ...pendingTargets];
+});
 
 const events = computed(() =>
   agendaGroups(
@@ -187,15 +211,20 @@ onUnmounted(() => {
           同步追踪申请阶段、待准备材料缺项与已记录的笔试/入试面试坐标。
         </p>
         <div class="op-hero-actions">
-          <RouterLink
-            to="/japan-grad/journey"
+          <button
+            type="button"
             class="op-capsule-btn is-primary"
+            @click="openQuickTarget"
           >
+            <ExplorerIcon name="plus" />
+            <span>一步添加目标研究室</span>
+          </button>
+          <RouterLink to="/japan-grad/journey" class="op-capsule-btn">
             <span>进入修考之路</span>
             <ExplorerIcon name="arrow" />
           </RouterLink>
           <RouterLink to="/japan-grad/universities" class="op-capsule-btn">
-            <span>浏览院校名录 ({{ store.universities.length }})</span>
+            <span>院校名录 ({{ store.universities.length }})</span>
           </RouterLink>
         </div>
       </div>
@@ -235,7 +264,7 @@ onUnmounted(() => {
               cx="50"
               cy="50"
               r="29"
-              style=" opacity: 0.45;stroke-width: 5.5"
+              style="opacity: 0.45; stroke-width: 5.5"
             />
             <circle
               class="op-ring-inner"
@@ -365,50 +394,79 @@ onUnmounted(() => {
           <div v-else>材料清单尚未建立</div>
 
           <RouterLink
-            :to="`/japan-grad/applications/labs/${item.lab_id}?target=${item.id}`"
+            :to="
+              item.uninitialized
+                ? `/japan-grad/applications/labs/${item.lab_id}`
+                : `/japan-grad/applications/labs/${item.lab_id}?target=${item.id}`
+            "
             class="op-capsule-btn"
           >
-            <span>继续准备</span>
+            <span>{{
+              item.uninitialized ? '开启目标工作台' : '继续准备'
+            }}</span>
             <ExplorerIcon name="arrow" />
           </RouterLink>
         </div>
 
-        <div v-if="item.pending.length" class="flow-missing-list">
+        <div v-if="item.pending.length > 0" class="flow-missing-list">
           <span v-for="material in item.pending" :key="material.id">{{
             material.title
           }}</span>
         </div>
       </article>
 
-      <div
-        v-if="!loading && !items.length"
-        class="flow-empty-copy"
-        style="padding: 24px 0; border-top: 1px solid var(--jg-line)"
-      >
-        尚无申请目标。<RouterLink to="/japan-grad/journey">
-          前往修考之路选择研究室
-        </RouterLink>
-      </div>
+      <div v-if="!loading && items.length === 0" class="op-onboarding">
+        <div class="op-onboarding-head">
+          <strong>从这里开始你的考学工作流 · 3 步快速启动</strong>
+          <span>无需逐层翻找菜单，任选一种方式即可建立你的第一个研究室追踪档案</span>
+        </div>
+        <div class="op-onboarding-grid">
+          <button
+            type="button"
+            class="op-onboard-card"
+            @click="openQuickTarget"
+          >
+            <span class="op-onboard-step">STEP 01 · 最快路径</span>
+            <h3>一步添加目标研究室</h3>
+            <p>
+              检索内置 819
+              所日本大学目录，同屏填写研究科、专攻、研究室与老师，直接开启 7
+              阶段推进。
+            </p>
+            <span class="op-onboard-cta">立即创建目标 →</span>
+          </button>
 
-      <div
-        v-if="targets.some((t) => !rows.some((r) => r.lab_id === t.lab.id))"
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px 18px;
-          padding-top: 16px;
-        "
-      >
-        <RouterLink
-          v-for="target in targets.filter(
-            (t) => !rows.some((r) => r.lab_id === t.lab.id),
-          )"
-          :key="target.lab.id"
-          :to="`/japan-grad/applications/labs/${target.lab.id}`"
-          class="flow-text-action"
-        >
-          为 {{ target.lab.name }} 建立申请目标 →
-        </RouterLink>
+          <RouterLink to="/japan-grad/collection" class="op-onboard-card">
+            <span class="op-onboard-step">STEP 02 · 官方溯源</span>
+            <h3>粘贴官网网址智能采集</h3>
+            <p>
+              粘贴大学、研究科、专攻或教授实验室主页链接，AI
+              自动提取信息与募集要项供你核对入档。
+            </p>
+            <span class="op-onboard-cta">前往网址解析 →</span>
+          </RouterLink>
+
+          <div class="op-onboard-card">
+            <span class="op-onboard-step">STEP 03 · 按需启用</span>
+            <h3>接入个人 AI 模型 Key</h3>
+            <p>
+              使用 DeepSeek / OpenAI 等自有 API
+              Key，统一驱动网页采集、要项解析与教授邮件辅助。
+            </p>
+            <button
+              type="button"
+              class="op-onboard-cta is-btn"
+              @click="showInlineAi = !showInlineAi"
+            >
+              {{ showInlineAi ? '收起快捷配置' : '在本页直接填入 Key →' }}
+            </button>
+          </div>
+        </div>
+        <InlineAiSetup
+          v-if="showInlineAi"
+          title="快捷绑定个人 AI 模型 Key"
+          @configured="showInlineAi = false"
+        />
       </div>
     </section>
   </section>

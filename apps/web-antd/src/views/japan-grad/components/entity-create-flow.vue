@@ -25,6 +25,7 @@ import { vAccessibleSelect } from '../select-accessibility';
 import EntityEditor from './entity-editor.vue';
 import ExplorerIcon from './explorer-icon.vue';
 import ImportScope from './import-scope.vue';
+import InlineAiSetup from './inline-ai-setup.vue';
 const props = defineProps<{
   kind: 'special_program' | EntityKind;
   parentId?: string;
@@ -414,18 +415,28 @@ async function parse() {
         {{ selectedModel }}。点击后，官网网页、检索关键词、PDF
         和这里的备注会发送给这个服务商处理，模型与搜索费用按服务商规则计算。
       </p>
-      <p v-else-if="management" class="form-error">
-        {{
-          keyMissing
-            ? serverMode
-              ? '该 API 连接尚未配置有效密钥，请在 AI 管理中补充。'
-              : 'API Key 只保存在本次运行中，JUAI 重启后需要重新填写。'
-            : aiMode === 'agent'
-              ? '还没有连接本机 Codex。'
-              : '还没有填写自己的 API。'
-        }}
-        <a :href="aiSetupPath" target="_blank" rel="noopener">在新标签页打开 AI 管理</a>，完成后回到这里即可继续，已填内容会保留。
-      </p>
+      <div v-else-if="management" class="create-missing-ai">
+        <p class="form-error">
+          {{
+            keyMissing
+              ? serverMode
+                ? '该 API 连接尚未配置有效密钥，可在下方直接补充。'
+                : 'API Key 只保存在本次运行中，JUAI 重启后可在下方直接填写。'
+              : aiMode === 'agent'
+                ? '还没有连接本机 Codex。'
+                : '还没有填写自己的 API Key，可在下方直接配置并继续解析：'
+          }}
+        </p>
+        <InlineAiSetup
+          v-if="aiMode === 'api'"
+          compact
+          title="在此直接填入 API Key（无需离开弹窗）"
+          @configured="loadAiState(false)"
+        />
+        <p v-else class="create-parent">
+          <a :href="aiSetupPath" target="_blank" rel="noopener">在新标签页打开 AI 管理</a>，完成本机 Codex 登录后回到这里即可继续，已填内容会保留。
+        </p>
+      </div>
       <p v-if="errorMessage" class="form-error" role="alert">
         {{ errorMessage }}
       </p>

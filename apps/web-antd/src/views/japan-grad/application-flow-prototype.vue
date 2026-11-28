@@ -27,9 +27,10 @@ import {
   primaryProfessor,
 } from './application-planning';
 import ExplorerIcon from './components/explorer-icon.vue';
+import InlineAiSetup from './components/inline-ai-setup.vue';
 import OverviewCalendar from './components/overview-calendar.vue';
 import UniversityLogo from './components/university-logo.vue';
-import { fileSize, fileUrl } from './documents';
+import { documentReaderPath, fileSize, fileUrl } from './documents';
 import { useExplorerStore } from './explorer';
 import { labContext, labPath } from './lab-targets';
 import { jsonOptions, localApi } from './local-api';
@@ -174,6 +175,9 @@ const fileChoices = ref<StoredDocument[]>([]);
 const existingFile = ref<string>();
 const aiBusy = ref(false);
 const working = ref(false);
+const referenceOpen = ref(false);
+const refDocs = ref<StoredDocument[]>([]);
+const showAiSetup = ref(false);
 interface Workflow {
   savedDraftId?: string;
   currentStage: FlowStageId | null;
@@ -465,11 +469,21 @@ watch(
         localApi<AdmissionBatch[]>(`/foundation/majors/${t.major.id}/batches`),
       ]);
       if (sequence !== generation) return;
-      targetRows.value = rows;
+      let resolvedRows = rows;
+      if (props.formal && resolvedRows.length === 0) {
+        const created = await localApi<Target>(
+          `/applications/labs/${id}`,
+          jsonOptions('POST', {}),
+        );
+        if (sequence !== generation) return;
+        resolvedRows = [{ id: created.id, batch_id: created.batch_id }];
+        window.dispatchEvent(new Event('juai:application-change'));
+      }
+      targetRows.value = resolvedRows;
       batches.value = bs;
       targetId.value =
-        rows.find((row) => row.id === route.query.target)?.id ||
-        rows[0]?.id ||
+        resolvedRows.find((row) => row.id === route.query.target)?.id ||
+        resolvedRows[0]?.id ||
         '';
       await readTarget(sequence);
     } catch (error) {
@@ -976,11 +990,140 @@ async function runAi(kind: string) {
       compose.value = true;
     }
   } catch (error) {
-    errorMessage.value =
+    const msg =
       error instanceof Error ? error.message : 'AI请求失败，未发送任何邮件';
+    errorMessage.value = msg;
+    if (/未配置|连接|密钥|Key|API/i.test(msg)) {
+      showAiSetup.value = true;
+    }
   } finally {
     aiBusy.value = false;
   }
+}
+async function openReferenceDrawer() {
+  referenceOpen.value = !referenceOpen.value;
+  if (!referenceOpen.value || !props.formal) return;
+  try {
+    const allDocs = await localApi<StoredDocument[]>('/documents/index');
+    refDocs.value = allDocs.filter(
+      (doc) =>
+        doc.ownerType === 'workspace' ||
+        (doc.ownerType === 'major' && doc.ownerId === target.value?.major.id),
+    );
+  } catch {
+    /* Non-blocking reference lookup */
+  }
+}
+async function copyText(text: string, hint: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    feedback.value = hint;
+  } catch {
+    feedback.value = '浏览器限制自动复制，请手动选中文本复制。';
+  }
+}
+async function copyCurrentMail() {
+  const item = currentDraft.value || selectedMail.value;
+  if (!item) return;
+  const recipient = currentDraft.value
+    ? currentDraft.value.recipient
+    : selectedMail.value?.recipient || '';
+  const formatted = [
+    recipient ? `收件人：${recipient}` : '',
+    item.subject ? `主题：${item.subject}` : '',
+    '',
+    item.body || '',
+  ]
+    .filter((line, idx) => idx >= 2 || Boolean(line))
+    .join('\n');
+  await copyText(
+    formatted,
+    '已复制收件人、主题与正文，可粘贴至你的邮箱客户端发送。',
+  );
+}
+function markDraftAsSent() {
+  const d = currentDraft.value;
+  if (!props.formal || !d) return;
+  modal.confirm({
+    title: '确认已在邮箱客户端手动发出此邮件？',
+    content:
+      'JUAI 不会代发邮件。确认后会将此草稿归档为本目标的「已发送记录」，移除未发送草稿；若当前阶段尚未推进，将同步标记为「联系教授」。',
+    okText: '我已发出，归档为已发记录',
+    cancelText: '返回继续修改',
+    onOk: () =>
+      action(async () => {
+        const prof = person.value;
+        if (!prof) {
+          throw new Error(
+            '请先为该研究室补充至少一位指导老师后再归档往来邮件。',
+          );
+        }
+        const alreadyLinked = original.value?.contacts.some(
+          (c) => c.professor_id === prof.id,
+        );
+        if (!alreadyLinked && original.value) {
+          await localApi(
+            `/applications/${targetId.value}/contacts`,
+            jsonOptions('POST', {
+              version: original.value.version,
+              professorId: prof.id,
+              experienceId: prof.contact?.experienceId,
+            }),
+          );
+          original.value = await localApi<Target>(
+            `/applications/${targetId.value}`,
+          );
+        }
+        const sentAt = new Intl.DateTimeFormat('sv-SE', {
+          timeZone: 'Asia/Tokyo',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        })
+          .format(new Date())
+          .replace(' ', 'T');
+        const state = await localApi<Target>(
+          `/applications/${targetId.value}/records`,
+          jsonOptions('POST', {
+            professorId: prof.id,
+            direction: 'sent',
+            subject: d.subject || '教授联络邮件',
+            body: d.body || '（已发出，正文略）',
+            date: sentAt,
+            sender: '我',
+            recipient: d.recipient || prof.email || '',
+            documentIds: d.documents?.map((f) => f.id) || [],
+          }),
+        );
+        original.value = state;
+        if (d.version) {
+          const wf = await localApi<Workflow>(
+            `/applications/${targetId.value}/drafts/${d.id}`,
+            jsonOptions('DELETE', { version: d.version }),
+          );
+          acceptWorkflow(wf);
+        } else {
+          drafts.value = drafts.value.filter((item) => item.id !== d.id);
+        }
+        if (!workflowStageSet.value || currentStage.value === 'prepare') {
+          const wfNext = await localApi<Workflow>(
+            `/applications/${targetId.value}/workflow`,
+            jsonOptions('PUT', {
+              version: workflowVersion.value,
+              stage: 'contact',
+              makeCurrent: true,
+            }),
+          );
+          acceptWorkflow(wfNext);
+        }
+        compose.value = false;
+        selectedMailId.value = state.savedMailId || '';
+        feedback.value = '已归档至本目标的已发送邮件记录。';
+      }),
+  });
 }
 function editMail() {
   const m = selectedMail.value;
@@ -1113,9 +1256,26 @@ function stageValue(key: string) {
             <p v-else class="flow-heading-context">
               同一份阶段、材料与日程，只保留此刻需要关注的信息。
             </p>
-            <div style="margin-top: 12px">
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                align-items: center;
+                margin-top: 12px;
+              "
+            >
+              <button
+                type="button"
+                class="op-capsule-btn"
+                style="height: 32px; padding: 0 12px; font-size: 12.5px"
+                @click="openReferenceDrawer"
+              >
+                <ExplorerIcon name="book" />
+                <span>同屏对照资料与要项</span>
+              </button>
               <RouterLink :to="labPath(target)" class="flow-text-action">
-                研究室资料 <ExplorerIcon name="link" />
+                完整研究室档案 <ExplorerIcon name="link" />
               </RouterLink>
             </div>
           </div>
@@ -1326,6 +1486,145 @@ function stageValue(key: string) {
             </button>
           </section>
         </div>
+        <section
+          v-if="referenceOpen"
+          class="op-ref-inline"
+          aria-label="同屏对照资料面板"
+        >
+          <header class="op-ref-inline-head">
+            <strong>同屏对照 · 研究室情报与募集要项（边看边写，不遮挡操作区）</strong>
+            <Button size="small" type="text" @click="referenceOpen = false">
+              收起对照 ×
+            </Button>
+          </header>
+          <div class="op-ref-drawer is-three-col">
+            <div class="op-ref-block">
+              <h3>指导老师与联系信息</h3>
+              <dl class="op-ref-kv">
+                <div>
+                  <dt>指导老师</dt>
+                  <dd>
+                    {{
+                      person
+                        ? `${person.name}（${person.title || '教授'}）`
+                        : '暂未录入指导老师'
+                    }}
+                  </dd>
+                </div>
+                <div v-if="person?.email">
+                  <dt>联系邮箱</dt>
+                  <dd style="display: flex; gap: 8px; align-items: center">
+                    <span>{{ person.email }}</span>
+                    <Button
+                      size="small"
+                      @click="copyText(person.email, '教授邮箱已复制')"
+                    >
+                      复制邮箱
+                    </Button>
+                  </dd>
+                </div>
+                <div>
+                  <dt>研究方向</dt>
+                  <dd>
+                    {{
+                      person?.research ||
+                      target.lab.research ||
+                      '尚未记录研究方向关键词'
+                    }}
+                  </dd>
+                </div>
+                <div v-if="person?.notes || target.lab.notes">
+                  <dt>档案备注</dt>
+                  <dd>{{ person?.notes || target.lab.notes }}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="op-ref-block">
+              <h3>所属专攻与募集要项摘要</h3>
+              <dl class="op-ref-kv">
+                <div>
+                  <dt>学校 / 研究科 / 专攻</dt>
+                  <dd>
+                    {{ target.university.name }} / {{ target.school.name }} /
+                    {{ target.major.name }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>当前批次与出愿时间</dt>
+                  <dd>
+                    {{ batchLabel }}
+                    <template v-if="target.major.applicationStart">
+                      · 出愿 {{ target.major.applicationStart }} ~
+                      {{ target.major.applicationEnd }}
+                    </template>
+                    <template v-if="batch?.subjects">
+                      · 科目 {{ batch.subjects }}
+                    </template>
+                  </dd>
+                </div>
+                <div>
+                  <dt>语言要求</dt>
+                  <dd>
+                    {{
+                      target.lab.languageRequirements ||
+                      target.major.languageRequirements ||
+                      '待确认'
+                    }}
+                  </dd>
+                </div>
+                <div v-if="candidateSource">
+                  <dt>已存募集要项材料原文</dt>
+                  <dd>{{ candidateSource }}</dd>
+                </div>
+              </dl>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <RouterLink
+                  :to="`/japan-grad/analysis/${target.major.id}`"
+                  class="flow-text-action"
+                >
+                  专攻要项解析 <ExplorerIcon name="arrow" />
+                </RouterLink>
+                <RouterLink :to="labPath(target)" class="flow-text-action">
+                  编辑研究室档案 <ExplorerIcon name="link" />
+                </RouterLink>
+              </div>
+            </div>
+
+            <div v-if="props.formal" class="op-ref-block">
+              <h3>关联文档与 PDF 阅读器 ({{ refDocs.length }})</h3>
+              <template v-if="refDocs.length > 0">
+                <div
+                  v-for="doc in refDocs.slice(0, 6)"
+                  :key="doc.id"
+                  class="op-ref-doc"
+                >
+                  <span
+                    style="
+                      min-width: 0;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                      white-space: nowrap;
+                    "
+                  >
+                    {{ doc.title || doc.filename }}
+                  </span>
+                  <a
+                    :href="documentReaderPath(doc.id)"
+                    target="_blank"
+                    rel="noreferrer"
+                    style="flex-shrink: 0"
+                  >
+                    新窗口阅读 ↗
+                  </a>
+                </div>
+              </template>
+              <p v-else class="flow-muted" style="margin: 0; font-size: 12px">
+                暂无已上传文档，可在下方材料区或文件管理上传募集要项 PDF。
+              </p>
+            </div>
+          </div>
+        </section>
         <nav class="flow-tabs" aria-label="申请工作台分区">
           <button
             v-for="item in [
@@ -1754,6 +2053,22 @@ function stageValue(key: string) {
                   </h2>
                 </div>
                 <div class="flow-inline-actions">
+                  <Button size="small" @click="openReferenceDrawer">
+                    同屏看资料
+                  </Button>
+                  <Button size="small" @click="copyCurrentMail">
+                    复制正文
+                  </Button>
+                  <Button
+                    v-if="props.formal && currentDraft"
+                    size="small"
+                    type="primary"
+                    ghost
+                    :disabled="working"
+                    @click="markDraftAsSent"
+                  >
+                    已手动发出 · 记为已发
+                  </Button>
                   <Button
                     v-if="
                       (currentDraft || (props.formal && selectedMail)) &&
@@ -1955,11 +2270,29 @@ function stageValue(key: string) {
           <aside class="flow-ai-panel">
             <header>
               <span class="flow-ai-symbol"><ExplorerIcon name="chat" /></span>
-              <div>
+              <div style="flex: 1">
                 <h2>AI 工作台</h2>
                 <p>围绕本目标的邮件与材料</p>
               </div>
+              <button
+                v-if="props.formal"
+                type="button"
+                class="flow-text-action"
+                style="font-size: 11.5px"
+                @click="showAiSetup = !showAiSetup"
+              >
+                {{ showAiSetup ? '收起配置' : '配置 Key' }}
+              </button>
             </header>
+            <InlineAiSetup
+              v-if="props.formal && showAiSetup"
+              compact
+              title="直连个人 AI 模型 Key"
+              @configured="
+                showAiSetup = false;
+                errorMessage = '';
+              "
+            />
             <div class="flow-ai-actions">
               <button
                 v-for="option in [

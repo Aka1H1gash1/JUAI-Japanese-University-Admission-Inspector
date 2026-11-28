@@ -58,6 +58,42 @@
   border-radius: 4px;
 }
 
+.quick-jump-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 15px;
+  background: var(--jg-subtle, transparent);
+  border-bottom: 1px solid var(--jg-line);
+}
+
+.quick-jump-shortcuts button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--jg-accent-text);
+  cursor: pointer;
+  background: var(--jg-surface, transparent);
+  border: 1px solid var(--jg-line);
+  border-radius: 999px;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.quick-jump-shortcuts button:hover {
+  background: var(--jg-accent-soft);
+  border-color: var(--jg-accent);
+}
+
+.quick-jump-shortcuts svg {
+  width: 14px;
+  height: 14px;
+}
+
 .quick-jump-caption {
   padding: 8px 15px 0;
   margin: 0;

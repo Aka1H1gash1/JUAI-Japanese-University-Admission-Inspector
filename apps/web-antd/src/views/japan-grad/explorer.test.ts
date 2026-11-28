@@ -245,3 +245,52 @@ it('replays an incremental task update using the latest row revision', async () 
     vi.unstubAllGlobals();
   }
 });
+
+it('creates a full university-school-major-lab-professor chain in a single workspace mutation', async () => {
+  setActivePinia(createPinia());
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce(respond(snapshot()))
+    .mockImplementationOnce((_url: string, options: RequestInit) => {
+      const { data } = JSON.parse(options.body as string);
+      return Promise.resolve(respond(snapshot(data, 2)));
+    });
+  vi.stubGlobal('fetch', fetch);
+  try {
+    const store = useExplorerStore();
+    await store.load();
+    const created = await store.quickCreateLabTarget({
+      catalogUniversity: {
+        id: 'cat-todai',
+        schoolCode: 'F113101100010',
+        name: '东京大学',
+        japaneseName: '東京大学',
+        category: '国立',
+        prefecture: '东京都',
+        region: '关东',
+        website: 'https://www.u-tokyo.ac.jp',
+      },
+      schoolName: '情報理工学系研究科',
+      majorName: 'コンピュータ科学専攻',
+      labName: '佐藤研究室',
+      research: '多模态推理',
+      professorName: '佐藤 健一',
+      professorTitle: '教授',
+      professorEmail: 'sato@example.invalid',
+      wantApply: true,
+    });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(store.universities).toHaveLength(2);
+    expect(
+      store.universities.find((u) => u.id === created.universityId)?.catalogId,
+    ).toBe('cat-todai');
+    const createdLab = store.labs.find((l) => l.id === created.labId)!;
+    expect(createdLab.wantApply).toBe(true);
+    expect(createdLab.mainProfessorId).toBe(created.professorId);
+    expect(
+      store.professors.find((p) => p.id === created.professorId)?.email,
+    ).toBe('sato@example.invalid');
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

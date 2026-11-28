@@ -172,6 +172,22 @@ function openExport() {
   comparisonOpen.value = false;
   exportOpen.value = true;
 }
+function openQuickTarget() {
+  window.dispatchEvent(new CustomEvent('juai:open-quick-target'));
+}
+function targetStageLabel(labId: string) {
+  const row = applicationRows.value.find((r) => r.lab_id === labId);
+  return (
+    FLOW_STAGES.find((s) => s.id === row?.workflow.currentStage)?.label ||
+    '阶段未设置'
+  );
+}
+function targetPendingMaterials(labId: string) {
+  const row = applicationRows.value.find((r) => r.lab_id === labId);
+  if (!row || row.materials.length === 0) return '材料清单待建立';
+  const done = row.materials.filter((m) => m.complete).length;
+  return `材料 ${done}/${row.materials.length} 完成`;
+}
 const { page, pageSize, total, paged } = usePagination(visible, [
   query,
   universityFilter,
@@ -188,8 +204,11 @@ const { page, pageSize, total, paged } = usePagination(visible, [
         <h1 class="workspace-title">修考之路</h1>
       </div>
       <div class="detail-actions">
-        <Button type="primary" class="icon-button" @click="pickerOpen = true">
-          <ExplorerIcon name="plus" />选择想考研究室
+        <Button type="primary" class="icon-button" @click="openQuickTarget">
+          <ExplorerIcon name="plus" />一步新建目标
+        </Button>
+        <Button class="icon-button" @click="pickerOpen = true">
+          <ExplorerIcon name="heart" />从已有研究室挑选
         </Button>
         <Button
           class="icon-button"
@@ -294,11 +313,8 @@ const { page, pageSize, total, paged } = usePagination(visible, [
             </div>
           </details>
           <Tabs v-model:active-key="view" class="journey-workspace-tabs">
-            <Tabs.TabPane key="questions" tab="过去问专区">
-              <QuestionLibrary v-if="view === 'questions'" />
-            </Tabs.TabPane>
             <Tabs.TabPane key="targets" tab="研究室清单">
-              <div v-if="visible.length" class="journey-directory">
+              <div v-if="visible.length > 0" class="journey-directory">
                 <JourneyLabEntry
                   :applications="applicationRows"
                   v-for="item in paged"
@@ -319,7 +335,15 @@ const { page, pageSize, total, paged } = usePagination(visible, [
                 v-model:page-size="pageSize"
                 :total="total"
               />
-</Tabs.TabPane><Tabs.TabPane key="contacts" tab="教授联络看板">
+            </Tabs.TabPane>
+            <Tabs.TabPane key="timeline" tab="时间线与日程">
+              <JourneyTimeline
+                v-if="view === 'timeline'"
+                :targets="visible"
+                :year="year"
+              />
+            </Tabs.TabPane>
+            <Tabs.TabPane key="contacts" tab="联络与阶段速览">
               <p v-if="applicationError" role="alert" class="form-error">
                 {{ applicationError }}
               </p>
@@ -328,24 +352,58 @@ const { page, pageSize, total, paged } = usePagination(visible, [
                 :key="entry.lab.id"
                 class="journey-directory-entry"
               >
-                <h2>{{ entry.lab.name }}</h2>
-                <p>邮件正文、附件与 AI 写作统一在目标邮件工作台管理。</p>
-                <RouterLink
-                  :to="`/japan-grad/applications/labs/${entry.lab.id}?view=mail`"
+                <div
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    align-items: center;
+                    justify-content: space-between;
+                  "
                 >
-                  进入教授邮件 →
-</RouterLink><RouterLink
-                  :to="`/japan-grad/applications/labs/${entry.lab.id}?view=stages`"
-                >
-                  修改申请阶段 →
-                </RouterLink>
+                  <div>
+                    <h2 style="margin: 0">{{ entry.lab.name }}</h2>
+                    <p style="margin: 4px 0 0; font-size: 12.5px">
+                      {{ entry.university.name }} · {{ entry.major.name }} ·
+                      {{
+                        entry.professors.map((p) => p.name).join('、') ||
+                        '指导老师待补充'
+                      }}
+                      <template v-if="entry.professors[0]?.email">
+                        （{{ entry.professors[0].email }}）
+                      </template>
+                    </p>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      flex-wrap: wrap;
+                      gap: 8px;
+                      align-items: center;
+                    "
+                  >
+                    <span class="flow-state-label">{{
+                      targetStageLabel(entry.lab.id)
+                    }}</span>
+                    <small style="color: var(--jg-muted)">{{
+                      targetPendingMaterials(entry.lab.id)
+                    }}</small>
+                    <RouterLink
+                      :to="`/japan-grad/applications/labs/${entry.lab.id}?view=mail`"
+                    >
+                      打开书信舱 →
+                    </RouterLink>
+                    <RouterLink
+                      :to="`/japan-grad/applications/labs/${entry.lab.id}?view=stages`"
+                    >
+                      阶段与材料 →
+                    </RouterLink>
+                  </div>
+                </div>
               </div>
-</Tabs.TabPane><Tabs.TabPane key="timeline" tab="时间线与日程">
-              <JourneyTimeline
-                v-if="view === 'timeline'"
-                :targets="visible"
-                :year="year"
-              />
+            </Tabs.TabPane>
+            <Tabs.TabPane key="questions" tab="过去问专区">
+              <QuestionLibrary v-if="view === 'questions'" />
             </Tabs.TabPane>
           </Tabs>
         </div>
@@ -354,11 +412,23 @@ const { page, pageSize, total, paged } = usePagination(visible, [
     <section v-else class="collection-empty journey-empty">
       <span class="empty-symbol"><ExplorerIcon name="book" /></span>
       <h2>从一个想考的研究室开始</h2>
-      <Button @click="view = 'questions'">过去问专区</Button>
-      <p>直接选择已整理的研究室，建立想考清单，再比较方向、考试和费用。</p>
-      <Button type="primary" class="icon-button" @click="pickerOpen = true">
-        <ExplorerIcon name="plus" />选择想考研究室
-      </Button>
+      <p>支持直接检索 819 所日本大学一步新建目标研究室，或从已有档案中挑选。</p>
+      <div
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          justify-content: center;
+        "
+      >
+        <Button type="primary" class="icon-button" @click="openQuickTarget">
+          <ExplorerIcon name="plus" />一步新建目标研究室
+        </Button>
+        <Button class="icon-button" @click="pickerOpen = true">
+          从已有研究室挑选
+        </Button>
+        <Button @click="view = 'questions'">过去问专区</Button>
+      </div>
     </section>
     <ProfileExportDialog
       v-model:open="reportOpen"

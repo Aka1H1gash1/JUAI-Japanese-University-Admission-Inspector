@@ -2,21 +2,24 @@
 import type { Professor } from './explorer';
 import type { LabTarget } from './lab-targets';
 
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 import { useStorage } from '@vueuse/core';
 import { Button, Checkbox, Input, Select } from 'ant-design-vue';
 
+import { FLOW_STAGES } from './application-flow-model';
 import {
   CONTACT_LABELS,
   normalizedContact,
   primaryProfessor,
 } from './application-planning';
 import EntityEditor from './components/entity-editor.vue';
+import ExplorerIcon from './components/explorer-icon.vue';
 import ListPagination from './components/list-pagination.vue';
 import ProfileExportDialog from './components/profile-export-dialog.vue';
 import { useExplorerStore } from './explorer';
 import { labContext, labLanguageRequirements, labPath } from './lab-targets';
+import { localApi } from './local-api';
 import { foreignStudentLabel } from './profile-report';
 import { usePagination } from './use-pagination';
 const store = useExplorerStore();
@@ -29,6 +32,19 @@ const editorOpen = ref(false);
 const exportOpen = ref(false);
 const initialIds = ref<string[]>([]);
 const selected = ref<string[]>([]);
+const appSummaries = ref<
+  { lab_id: string; workflow: { currentStage: null | string } }[]
+>([]);
+onMounted(async () => {
+  try {
+    appSummaries.value = await localApi('/applications/summary');
+  } catch {
+    /* Fallback to legacy contact labels if summary endpoint is unavailable. */
+  }
+});
+function openQuickTarget() {
+  window.dispatchEvent(new CustomEvent('juai:open-quick-target'));
+}
 const targets = computed(() =>
   store.labs.flatMap((l) => {
     const t = labContext(store, l.id);
@@ -101,6 +117,13 @@ function path(e: Entry) {
   );
 }
 function stage(e: Entry) {
+  const summary = appSummaries.value.find(
+    (row) => row.lab_id === e.target.lab.id && row.workflow.currentStage,
+  );
+  const flowLabel = FLOW_STAGES.find(
+    (s) => s.id === summary?.workflow.currentStage,
+  )?.label;
+  if (flowLabel) return flowLabel;
   return CONTACT_LABELS[
     normalizedContact((e.professor || primaryProfessor(e.target))?.contact)
       .status
@@ -131,6 +154,9 @@ function openExport() {
         </p>
       </div>
       <div class="overview-actions">
+        <Button type="primary" @click="openQuickTarget">
+          <ExplorerIcon name="plus" />一步添加研究室
+        </Button>
         <RouterLink to="/japan-grad/journey">前往心仪研究室与细筛 ↗</RouterLink><Button :disabled="!targets.length" @click="openExport">
           导出备选研究室
         </Button>

@@ -49,6 +49,14 @@ function go(entry?: JumpEntry) {
   open.value = false;
   void router.push(entry.path);
 }
+function openQuickCreate() {
+  open.value = false;
+  window.dispatchEvent(new CustomEvent('juai:open-quick-target'));
+}
+function openUrlCollection() {
+  open.value = false;
+  void router.push('/japan-grad/collection');
+}
 function move(step: number) {
   const count = results.value.length;
   if (!count) return;
@@ -114,6 +122,16 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
       />
       <kbd>Esc</kbd>
     </label>
+    <div class="quick-jump-shortcuts">
+      <button type="button" @click="openQuickCreate">
+        <ExplorerIcon name="plus" />
+        <span>一步添加目标研究室（819校检索）</span>
+      </button>
+      <button type="button" @click="openUrlCollection">
+        <ExplorerIcon name="globe" />
+        <span>粘贴官网网址智能解析</span>
+      </button>
+    </div>
     <p v-if="!query.trim() && results.length" class="quick-jump-caption">
       全部研究室 {{ labCount }} 个，想考的排在前面
     </p>
