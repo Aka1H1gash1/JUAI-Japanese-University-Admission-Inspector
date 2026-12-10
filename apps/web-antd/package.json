@@ -46,7 +46,7 @@
     "@vueuse/core": "catalog:",
     "ant-design-vue": "catalog:",
     "dayjs": "catalog:",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "pdf-lib": "^1.17.1",
     "pinia": "catalog:",
     "vue": "catalog:",
